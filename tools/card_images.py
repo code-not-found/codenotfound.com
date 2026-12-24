@@ -60,6 +60,10 @@ REPOS = {
         '<g fill="#5B36E8"><circle cx="275" cy="160" r="15" fill="#FF7D8F"/><circle cx="325" cy="160" r="15"/><circle cx="375" cy="160" r="15"/></g>', 440, 1),
     "grpc-java": (  # a call and its answer
         "M110 390 L360 110 V195 H840 V110 L1090 390 L840 670 V585 H360 V670 Z", path("M1015 306 L1090 390 L1015 474 Z", PINK), 390, .95),
+    "spring-graphql": (  # a graph: a node and its neighbours; not a hexagon, as that is the logo of GraphQL
+        "M600 150 A240 240 0 0 1 600 630 A240 240 0 0 1 600 150 Z M905 95 A85 85 0 0 1 905 265 A85 85 0 0 1 905 95 Z M260 185 A70 70 0 0 1 260 325 A70 70 0 0 1 260 185 Z M890 560 A70 70 0 0 1 890 700 A70 70 0 0 1 890 560 Z"
+        " M722 247 L858 157 L888 203 L752 293 Z M273 229 L413 279 L395 331 L255 281 Z M752 510 L892 605 L862 651 L722 556 Z",
+        disc(905, 180, 85, PINK), 390, .82),
 }
 
 LOGIN = """<rect x="224" y="134" width="800" height="560" rx="28" fill="#120D24" opacity=".45"/>
@@ -227,6 +231,10 @@ ARTICLES = {
     # gRPC: calls
     "grpc-java-hello-world": arrow(410, 330, 790, 330, width=20) + arrow(790, 500, 410, 500, SOFT, 20) + "".join(at(488 + i * 75, 248, path(box(-26, -22, 52, 44, 10), c)) for i, c in enumerate(("#fff", BRIGHT, "#fff", PINK))) + at(600, 605, bubble(smile(), fill=PINK), s=.5) + at(220, 400, window(330, 380, at(0, 36, braces(.6, VIOLET)))) + at(980, 400, server(3, 330)),
 
+    # Spring GraphQL: fields that a client picks
+    "spring-graphql-hello-world": at(340, 400, shape(box(-210, -270, 420, 540, 34)), "".join(path(box(-165, -215 + i * 112, 330, 84, 16), PINK if i == 1 else SLAB) + bar(-130, -173 + i * 112, w, "#fff" if i == 1 else SOFT, 22) for i, w in enumerate((150, 210, 110, 180))))
+        + arrow(585, 339, 720, 339, width=22) + at(930, 304, window(360, 250, path(box(-140, -7, 280, 84, 16), PINK), bar(-105, 35, 210, "#fff", 22))),
+
     # Articles in content/blog/. Guides of one kind share an image: their featureimage names it
     "java-install": at(400, 390, window(540, 480, line("M0 -100 V40", PINK, 44) + path("M0 110 L-82 14 H82 Z", PINK), line("M-150 90 V165 H150 V90", VIOLET, 30))) + at(890, 470, mug(), s=1.15),
     "maven": at(440, 360, gear(fill=PALE), s=1.6) + at(770, 500, package(), s=1.35),
@@ -285,6 +293,8 @@ CENTRE = {
     "spring-batch-scheduler": (23, -14, 1),
     "spring-batch-task": (-30, 0, 1),
     "spring-batch-tasklet": (10, -8, 1),
+    "spring-graphql": (10, 2, 1),
+    "spring-graphql-hello-world": (-20, 0, 1),
     "spring-jms-activemq-hello-world": (60, 16, 1),
     "spring-jms-annotations": (-38, 21, 1),
     "spring-jms-artemis-hello-world": (-40, 0, 1),
