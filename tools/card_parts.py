@@ -231,3 +231,9 @@ def address(w, *inside):
 
 def triangle(r, color):
     return path(f"M0 {-r} L{r} {r * .8} L{-r} {r * .8} Z", color)
+
+
+def mug():
+    """Coffee, for Java."""
+    return (line("M110 -50 H150 A50 50 0 0 1 150 70 H110", BRIGHT, 34) + shape("M-130 -110 H130 V90 A50 50 0 0 1 80 140 H-80 A50 50 0 0 1 -130 90 Z")
+            + path(box(-130, -128, 260, 40, 20), PALE) + line("M-50 -165 Q-80 -200 -50 -235 T-50 -305 M45 -165 Q15 -200 45 -235 T45 -305", "#fff", 18, 'stroke-linecap="round"'))

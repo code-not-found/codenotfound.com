@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-572 -411)"><path d="M170 540 H930 M350 540 C480 540 440 260 580 260 H700 C840 260 780 540 910 540" fill="none" stroke="#fff" stroke-width="26" /><g transform="translate(180 540) rotate(0) scale(1)"><circle cx="5.800000000000001" cy="5.800000000000001" r="58" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="58" fill="#8568FF" /></g>
+<g transform="translate(350 540) rotate(0) scale(1)"><circle cx="5.800000000000001" cy="5.800000000000001" r="58" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="58" fill="#8568FF" /></g>
+<g transform="translate(640 260) rotate(0) scale(1)"><circle cx="7.0" cy="7.0" r="70" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="70" fill="#5B36E8" /></g>
+<g transform="translate(630 540) rotate(0) scale(1)"><circle cx="5.800000000000001" cy="5.800000000000001" r="58" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="58" fill="#8568FF" /></g>
+<g transform="translate(930 540) rotate(0) scale(1)"><circle cx="9.200000000000001" cy="9.200000000000001" r="92" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="92" fill="#FF7D8F" /></g>
+<g transform="translate(930 540) rotate(0) scale(1)"><path d="M0 46 V-34 M-38 0 L0 -40 L38 0" fill="none" stroke="#fff" stroke-width="20" /></g>
+</g>
+</svg>
