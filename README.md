@@ -2,7 +2,13 @@
 
 The source of [codenotfound.com](https://codenotfound.com), built with [Hugo](https://gohugo.io) and the [Blowfish](https://blowfish.page) theme.
 
-**The tutorials aren't edited here.** `tools/sync_tutorials.py` generates their pages from the READMEs of the tutorial repos in its `REPOS` list. The pages are git-ignored.
+**The tutorials aren't edited here.** `tools/sync_tutorials.py` generates pages from the READMEs of the tutorial repos in its `REPOS` list: the root README of a repo becomes a page under Topics, and the README of each module an article on the blog. The pages are git-ignored.
+
+An article without code goes in `content/blog/<name>/index.md`. `tools/card_images.py` draws the card images: one per repo and one per article. A new article uses the image of its repo until it gets its own there.
+
+The blog shows the newest article first. A new article is dated automatically, on its first commit in the tutorial repo. `tools/published.py` holds the publish dates of the older ones, and can overrule a date.
+
+Readers comment under a blog article through [giscus](https://giscus.app), which keeps the comments in this repo's Discussions, under Announcements. A comment on a preview link lands in the same place as one on the real site.
 
 ## Preview
 

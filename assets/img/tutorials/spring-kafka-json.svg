@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) rotate(0) scale(1)"><path d="M-330 -260 H330 A40 40 0 0 1 370 -220 V220 A40 40 0 0 1 330 260 H-330 A40 40 0 0 1 -370 220 V-220 A40 40 0 0 1 -330 -260 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-330 -260 H330 A40 40 0 0 1 370 -220 V220 A40 40 0 0 1 330 260 H-330 A40 40 0 0 1 -370 220 V-220 A40 40 0 0 1 -330 -260 Z" fill="url(#v)" /></g>
+<g transform="translate(600 400) rotate(0) scale(1)"><g transform="scale(1.2)" fill="none" stroke="#fff" stroke-width="44"><path d="M-60 -140 H-130 V-50 L-180 0 L-130 50 V140 H-60"/><path d="M60 -140 H130 V-50 L180 0 L130 50 V140 H60"/></g></g>
+<g transform="translate(600 400) rotate(0) scale(1)"><path d="M-92.0 -88.0 H-43.0 A13.0 13.0 0 0 1 -30 -75.0 V-75.0 A13.0 13.0 0 0 1 -43.0 -62.0 H-92.0 A13.0 13.0 0 0 1 -105 -75.0 V-75.0 A13.0 13.0 0 0 1 -92.0 -88.0 Z" fill="#DAD1FF" /><path d="M13.0 -88.0 H92.0 A13.0 13.0 0 0 1 105 -75.0 V-75.0 A13.0 13.0 0 0 1 92.0 -62.0 H13.0 A13.0 13.0 0 0 1 0 -75.0 V-75.0 A13.0 13.0 0 0 1 13.0 -88.0 Z" fill="#fff" /><path d="M-92.0 -13.0 H-23.0 A13.0 13.0 0 0 1 -10 0.0 V0.0 A13.0 13.0 0 0 1 -23.0 13.0 H-92.0 A13.0 13.0 0 0 1 -105 0.0 V0.0 A13.0 13.0 0 0 1 -92.0 -13.0 Z" fill="#DAD1FF" /><path d="M33.0 -13.0 H92.0 A13.0 13.0 0 0 1 105 0.0 V0.0 A13.0 13.0 0 0 1 92.0 13.0 H33.0 A13.0 13.0 0 0 1 20 0.0 V0.0 A13.0 13.0 0 0 1 33.0 -13.0 Z" fill="#FF7D8F" /><path d="M-92.0 62.0 H-58.0 A13.0 13.0 0 0 1 -45 75.0 V75.0 A13.0 13.0 0 0 1 -58.0 88.0 H-92.0 A13.0 13.0 0 0 1 -105 75.0 V75.0 A13.0 13.0 0 0 1 -92.0 62.0 Z" fill="#DAD1FF" /><path d="M-2.0 62.0 H92.0 A13.0 13.0 0 0 1 105 75.0 V75.0 A13.0 13.0 0 0 1 92.0 88.0 H-2.0 A13.0 13.0 0 0 1 -15 75.0 V75.0 A13.0 13.0 0 0 1 -2.0 62.0 Z" fill="#fff" /></g>
+
+</svg>

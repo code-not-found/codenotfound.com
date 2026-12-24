@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-600 -390)"><g transform="translate(600 390) rotate(0) scale(1)"><path d="M-354.0 -280.0 H354.0 A26 26 0 0 1 380.0 -254.0 V254.0 A26 26 0 0 1 354.0 280.0 H-354.0 A26 26 0 0 1 -380.0 254.0 V-254.0 A26 26 0 0 1 -354.0 -280.0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-354.0 -280.0 H354.0 A26 26 0 0 1 380.0 -254.0 V254.0 A26 26 0 0 1 354.0 280.0 H-354.0 A26 26 0 0 1 -380.0 254.0 V-254.0 A26 26 0 0 1 -354.0 -280.0 Z" fill="#F5F3FF" /><path d="M-380.0 -210.0 V-254.0 A26 26 0 0 1 -354.0 -280.0 H354.0 A26 26 0 0 1 380.0 -254.0 V-210.0 Z" fill="#DAD1FF" /><circle cx="-338.0" cy="-244.0" r="11" fill="#8568FF" /><circle cx="-302.0" cy="-244.0" r="11" fill="#8568FF" /><circle cx="-266.0" cy="-244.0" r="11" fill="#8568FF" /><g transform="translate(0 45) rotate(0) scale(1)"><g transform="scale(1 1)"><path d="M10 -30 C70 -180 260 -190 280 -105 C290 -35 140 30 10 -30 Z" fill="#8568FF" /><path d="M10 -10 C120 0 220 50 190 105 C160 150 50 90 10 -10 Z" fill="#A48FFF" /></g><g transform="scale(-1 1)"><path d="M10 -30 C70 -180 260 -190 280 -105 C290 -35 140 30 10 -30 Z" fill="#8568FF" /><path d="M10 -10 C120 0 220 50 190 105 C160 150 50 90 10 -10 Z" fill="#A48FFF" /></g><path d="M-48 -30 A48 48 0 0 1 48 -30 V80 A48 90 0 0 1 -48 80 Z" fill="#17122B" /><path d="M-46 15 H46 M-46 60 H46 M-40 105 H40" fill="none" stroke="#FF7D8F" stroke-width="18" /><circle cx="0" cy="-92" r="44" fill="#5B36E8" /><circle cx="-20" cy="-100" r="11" fill="#fff" /><circle cx="20" cy="-100" r="11" fill="#fff" /><path d="M-18 -130 L-50 -165 M18 -130 L50 -165" fill="none" stroke="#17122B" stroke-width="11" /></g>
+</g>
+</g>
+</svg>

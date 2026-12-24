@@ -1,11 +1,14 @@
 colorScheme = "codenotfound"
-defaultAppearance = "light"
-autoSwitchAppearance = true
+defaultAppearance = "dark"
+autoSwitchAppearance = false
+logo = "img/icon.svg"
+mainSections = ["blog"]
 enableSearch = true
 enableCodeCopy = true
 
 [header]
-  layout = "basic"
+  layout = "floating"
+  mobileMenuStyle = "dropdown"
 
 [footer]
   showCopyright = true
@@ -14,23 +17,36 @@ enableCodeCopy = true
   showScrollToTop = true
 
 [homepage]
-  layout = "custom"
-  showRecent = false
+  layout = "landing"
+  showRecent = true
+  showRecentItems = 6
+  cardView = true
+  showMoreLink = true
+  showMoreLinkDest = "blog/"
 
 [article]
+  showHero = true
+  heroStyle = "background"
+  showTaxonomies = true
   showDate = false
   showDateUpdated = true
-  showAuthor = false
+  showAuthor = true
+  showAuthorBottom = true
+  showRelatedContent = true
+  relatedContentLimit = 3
   showBreadcrumbs = true
-  showTableOfContents = true
+  showTableOfContents = false
   showHeadingAnchors = true
   showPagination = true
   invertPagination = true
-  showReadingTime = false
+  showReadingTime = true
   showWordCount = false
 
 [list]
   showBreadcrumbs = true
-  showSummary = true
+  cardView = true
   orderByWeight = true
   groupByYear = false
+
+[term]
+  cardView = true

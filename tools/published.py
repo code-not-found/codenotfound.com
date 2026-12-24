@@ -1,0 +1,82 @@
+"""When the articles of the old blog were published. The blog sorts on this date, newest first.
+
+A new article doesn't go in here: it gets the date of its first commit, the day its pull request was merged.
+Add one only to overrule that date, for example after renaming its folder.
+"""
+
+PUBLISHED = {
+    # Published on the old blog, on this date
+    "jaxb-missing-rootelement": "2013-07-30",
+    "jaxb-unmarshal-string": "2013-07-31",
+    "jms-activemq-message-types": "2014-01-13",
+    "jms-activemq-priority": "2014-01-18",
+    "jsf-primefaces-jetty": "2014-04-12",
+    "cxf-jaxws-jetty-xml-config": "2014-08-23",
+    "cxf-jaxws-jetty-logging-logback": "2014-09-21",
+    "jms-activemq-helloworld": "2014-10-16",
+    "jms-activemq-point-to-point": "2014-10-16",
+    "jms-activemq-publish-subscribe": "2014-11-26",
+    "jsf-login-servlet-filter": "2015-01-04",
+    "cxf-jaxws-jetty-logging-log4j2": "2015-01-10",
+    "jsf-primefaces-wildfly": "2016-01-03",
+    "jsf-primefaces-apache-tomcat": "2016-01-04",
+    "spring-kafka-hello-world": "2016-09-20",
+    "spring-kafka-unit-test-classrule": "2016-10-04",
+    "spring-ws-hello-world": "2016-10-12",
+    "cxf-jaxws-spring-boot": "2016-10-16",
+    "spring-kafka-avro": "2017-03-16",
+    "spring-kafka-json": "2017-03-21",
+    "spring-kafka-batch-listener": "2017-04-19",
+    "spring-ws-log-http-headers": "2017-04-23",
+    "spring-ws-soapaction-header": "2017-04-24",
+    "spring-ws-basic-authentication": "2017-04-24",
+    "spring-ws-https": "2017-04-30",
+    "spring-jms-activemq-hello-world": "2017-05-04",
+    "spring-jms-annotations": "2017-05-08",
+    "spring-kafka-spring-integration-helloworld": "2017-05-13",
+    "spring-ws-mutual-authentication": "2017-07-07",
+    "spring-ws-soap-header": "2017-07-09",
+    "spring-ws-tolerant-reader": "2017-07-20",
+    "cxf-jaxws-logging-logback": "2017-07-22",
+    "cxf-jaxws-soap-header": "2017-07-23",
+    "cxf-jaxws-basic-authentication": "2017-07-26",
+    "spring-ws-client-timeout": "2017-12-08",
+    "jsf-primefaces-hello-world": "2017-12-30",
+    "jsf-primefaces-unit-testing-selenium": "2018-01-01",
+    "jsf-primefaces-welcome-page-redirect": "2018-01-02",
+    "jsf-primefaces-themes": "2018-01-02",
+    "jsf-primefaces-spring-security": "2018-01-17",
+    "jsf-primefaces-datatable": "2018-03-03",
+    "grpc-java-hello-world": "2018-05-15",
+    "spring-batch-hello-world": "2018-10-20",
+    "spring-batch-tasklet": "2018-10-21",
+    "spring-batch-task": "2018-11-11",  # was the Spring Batch Admin Example
+    "spring-jms-message-converter": "2018-12-11",
+    "spring-jms-message-selector": "2018-12-12",
+    "spring-jms-jmstemplate": "2018-12-13",
+    "spring-jms-listener": "2018-12-14",
+    "spring-jms-integration": "2018-12-17",
+    "spring-jms-topic": "2018-12-21",
+    "spring-jms-artemis-hello-world": "2018-12-22",
+    "spring-jms-integration-gateway": "2019-01-14",
+
+    # Only a draft on the old blog: the date of the draft
+    "spring-kafka-test-single-embedded": "2016-10-04",
+    "spring-ws-unit-test": "2017-02-28",
+    "spring-kafka-multiple-topics": "2017-08-06",
+    "spring-batch-scheduler": "2019-06-01",
+
+    # Never on the old blog: the day the example was added on GitHub
+    "cxf-jaxws-soap-header-explicit": "2017-07-23",
+    "spring-ws-digital-signature": "2017-10-01",
+    "spring-ws-encryption": "2017-10-01",
+    "cxf-jaxws-https": "2018-01-06",
+    "cxf-jaxws-digital-signature": "2018-01-06",
+    "jsf-primefaces-datatable-mysql": "2018-03-19",
+    "spring-ws-wsdl-url-redirect": "2018-04-12",
+    "spring-batch-capitalize-names": "2018-10-20",  # added later, but the tasklet article builds on it
+    "spring-batch-itemreader": "2018-10-25",
+    "spring-batch-itemwriter": "2018-10-27",
+    "jsf-primefaces-standalone-tomcat": "2018-12-09",
+    "spring-batch-embedded-database": "2019-05-31",
+}

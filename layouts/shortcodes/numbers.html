@@ -1,0 +1,15 @@
+{{/* The numbers on the home page, counted from the content. */}}
+{{ $numbers := slice
+  (dict "value" (len (where site.RegularPages "Section" "topics")) "label" "Topics" "text" "From Spring Security and Kafka to SOAP and gRPC, each with its own repo." "url" "/topics/")
+  (dict "value" (len (where site.RegularPages "Section" "blog")) "label" "Blog posts" "text" "One example at a time, with code you can run and tests that prove it works." "url" "/blog/")
+  (dict "value" "100%" "label" "Open source" "text" "Free to read, copy and change, under the MIT license." "url" "https://github.com/code-not-found")
+}}
+<div class="not-prose my-10 grid gap-4 sm:grid-cols-2 grid-balance lg:grid-cols-3 grid-balance-3">
+  {{ range $numbers }}
+    <a href="{{ .url }}" class="block rounded-2xl border border-neutral-200/80 bg-white/60 p-6 text-center shadow-sm backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:border-primary-300 dark:border-neutral-800 dark:bg-neutral-900/50 dark:hover:border-primary-700">
+      <p class="text-4xl font-black tracking-tight text-primary-600 dark:text-primary-400">{{ .value }}</p>
+      <p class="mt-2 font-bold text-neutral-900 dark:text-white">{{ .label }}</p>
+      <div class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{{ .text }}</div>
+    </a>
+  {{ end }}
+</div>

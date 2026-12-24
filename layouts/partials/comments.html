@@ -1,0 +1,30 @@
+{{/* Comments with giscus (https://giscus.app), kept in this repo's GitHub Discussions, one discussion per article.
+     Its script loads from here, so that the comments start in the light or dark mode of the page, and follow the switch. */}}
+<div class="giscus"></div>
+<script>
+  (() => {
+    const theme = () => (document.documentElement.classList.contains("dark") ? "transparent_dark" : "light");
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    Object.assign(script.dataset, {
+      repo: "code-not-found/codenotfound.com",
+      repoId: "R_kgDOWf27XA",
+      category: "Announcements",
+      categoryId: "DIC_kwDOWf27XM4DOQpw",
+      mapping: "pathname",
+      strict: "1",
+      reactionsEnabled: "1",
+      inputPosition: "top",
+      theme: theme(),
+      lang: "en",
+      loading: "lazy",
+    });
+    document.currentScript.after(script);
+    new MutationObserver(() => {
+      const frame = document.querySelector("iframe.giscus-frame");
+      frame?.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
+    }).observe(document.documentElement, { attributeFilter: ["class"] });
+  })();
+</script>

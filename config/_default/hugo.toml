@@ -3,9 +3,21 @@ baseURL = "https://codenotfound.com/"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 summaryLength = 0
+capitalizeListTitles = false
 
 [pagination]
-  pagerSize = 100
+  pagerSize = 24
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+
+# Related tutorials: those with the same main tag.
+[related]
+  includeNewer = true
+  threshold = 1
+  [[related.indices]]
+    name = "topic"
+    weight = 100
