@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-584 -394)"><g transform="translate(440 360) rotate(0) scale(1.6)"><path d="M-23 -120 L-20 -155 L20 -155 L23 -120 L52 -110 L75 -137 L107 -114 L89 -84 L107 -59 L141 -66 L153 -29 L121 -15 L121 15 L153 29 L141 66 L107 59 L89 84 L107 114 L75 137 L52 110 L23 120 L20 155 L-20 155 L-23 120 L-52 110 L-75 137 L-107 114 L-89 84 L-107 59 L-141 66 L-153 29 L-121 15 L-121 -15 L-153 -29 L-141 -66 L-107 -59 L-89 -84 L-107 -114 L-75 -137 L-52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-23 -120 L-20 -155 L20 -155 L23 -120 L52 -110 L75 -137 L107 -114 L89 -84 L107 -59 L141 -66 L153 -29 L121 -15 L121 15 L153 29 L141 66 L107 59 L89 84 L107 114 L75 137 L52 110 L23 120 L20 155 L-20 155 L-23 120 L-52 110 L-75 137 L-107 114 L-89 84 L-107 59 L-141 66 L-153 29 L-121 15 L-121 -15 L-153 -29 L-141 -66 L-107 -59 L-89 -84 L-107 -114 L-75 -137 L-52 -110 Z" fill="#DAD1FF" /><circle cx="0" cy="0" r="50" fill="#17122B" /></g>
+<g transform="translate(770 500) rotate(0) scale(1.35)"><path d="M-132 -120 H132 A18 18 0 0 1 150 -102 V112 A18 18 0 0 1 132 130 H-132 A18 18 0 0 1 -150 112 V-102 A18 18 0 0 1 -132 -120 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-132 -120 H132 A18 18 0 0 1 150 -102 V112 A18 18 0 0 1 132 130 H-132 A18 18 0 0 1 -150 112 V-102 A18 18 0 0 1 -132 -120 Z" fill="url(#v)" /><path d="M-150 -40 V-102 A18 18 0 0 1 -132 -120 H132 A18 18 0 0 1 150 -102 V-40 Z" fill="#A48FFF" /><path d="M-34 -120 H34 V20 L0 -8 L-34 20 Z" fill="#FF7D8F" /></g>
+</g>
+</svg>

@@ -226,12 +226,28 @@ ARTICLES = {
 
     # gRPC: calls
     "grpc-java-hello-world": arrow(410, 330, 790, 330, width=20) + arrow(790, 500, 410, 500, SOFT, 20) + "".join(at(488 + i * 75, 248, path(box(-26, -22, 52, 44, 10), c)) for i, c in enumerate(("#fff", BRIGHT, "#fff", PINK))) + at(600, 605, bubble(smile(), fill=PINK), s=.5) + at(220, 400, window(330, 380, at(0, 36, braces(.6, VIOLET)))) + at(980, 400, server(3, 330)),
+
+    # Articles in content/blog/. Guides of one kind share an image: their featureimage names it
+    "java-install": at(400, 390, window(540, 480, line("M0 -100 V40", PINK, 44) + path("M0 110 L-82 14 H82 Z", PINK), line("M-150 90 V165 H150 V90", VIOLET, 30))) + at(890, 470, mug(), s=1.15),
+    "maven": at(440, 360, gear(fill=PALE), s=1.6) + at(770, 500, package(), s=1.35),
+    "message-broker": at(215, 400, envelope(250, PINK)) + arrow(360, 400, 430, 400) + at(600, 400, server(4, 300)) + arrow(770, 400, 840, 400) + at(985, 400, envelope(250)),
+    "apache-cxf-feature-vs-interceptor": wire((90, 240), (1110, 240), color=SOFT) + "".join(at(x, 240, shape(box(-70, -70, 140, 140, 20))) for x in (270, 490, 710, 930)) + wire((90, 570), (1110, 570), color=SOFT)
+        + at(600, 570, shape(box(-420, -120, 840, 240, 36), PINK)) + "".join(at(x, 570, path(box(-70, -70, 140, 140, 20), PAPER)) for x in (300, 500, 700, 900)),
+    "best-spring-blogs": at(330, 420, page(380, 500, rows(-130, -90, [220, 260, 180], 60, h=24), fill=SOFT), r=-10) + at(870, 420, page(380, 500, rows(-130, -90, [220, 260, 180], 60, h=24), fill=SOFT), r=10)
+        + at(600, 400, page(420, 560, rows(-150, -30, [300, 240, 280, 180], 62, h=26), path("M-150 -280 H-60 V-90 L-105 -130 L-150 -90 Z", PINK))),
+    "blogger-syntaxhighlighter-html-configuration": at(600, 400, window(840, 560, "".join(bar(-350 + x, -140 + r * 78, w, c, 30) for r, x, w, c in (
+        (0, 0, 150, VIOLET), (0, 180, 260, SOFT), (1, 70, 110, BRIGHT), (1, 210, 190, PALE), (1, 430, 130, VIOLET), (3, 70, 240, SOFT), (3, 340, 110, BRIGHT), (4, 0, 90, VIOLET))),
+        path(box(-390, -18, 780, 68, 14), PINK), bar(-210, 16, 170, "#fff", 30), bar(-10, 16, 250, "#fff", 30))),
+    "github-add-remote-git-gui-windows": line("M170 540 H930 M350 540 C480 540 440 260 580 260 H700 C840 260 780 540 910 540", "#fff", 26) + "".join(at(x, y, coin(r, c)) for x, y, r, c in (
+        (180, 540, 58, BRIGHT), (350, 540, 58, BRIGHT), (640, 260, 70, DEEP), (630, 540, 58, BRIGHT), (930, 540, 92, PINK))) + at(930, 540, line("M0 46 V-34 M-38 0 L0 -40 L38 0", "#fff", 20)),
 }
 
 
 # Measured on the finished images: how far to move a drawing to centre it on the card, and its size.
 CENTRE = {
     "about": (-25, -7, 1),
+    "apache-cxf-feature-vs-interceptor": (0, -30, 1),
+    "best-spring-blogs": (6, -8, 1),
     "cxf-jaxws-basic-authentication": (-8, -68, 1),
     "cxf-jaxws-digital-signature": (-33, -15, 1),
     "cxf-jaxws-jetty-logging-log4j2": (-28, 0, 1),
@@ -239,8 +255,10 @@ CENTRE = {
     "cxf-jaxws-jetty-xml-config": (-29, 0, 1),
     "cxf-jaxws-soap-header": (0, 20, 0.92),
     "cxf-jaxws-soap-header-explicit": (-8, 10, 1),
+    "github-add-remote-git-gui-windows": (28, -11, 1),
     "grpc-java": (0, 10, 1),
     "grpc-java-hello-world": (0, -51, 0.93),
+    "java-install": (-40, 30, 1),
     "jaxb": (-10, 10, 1),
     "jaxb-missing-rootelement": (0, 34, 1),
     "jms": (-12, 18, 1),
@@ -271,6 +289,7 @@ CENTRE = {
     "spring-jms-annotations": (-38, 21, 1),
     "spring-jms-artemis-hello-world": (-40, 0, 1),
     "spring-jms-integration-gateway": (0, 5, 1),
+    "maven": (16, 6, 1),
     "spring-jms-jmstemplate": (-6, 20, 1),
     "spring-jms-listener": (0, 55, 1),
     "spring-jms-message-selector": (45, 5, 1),
