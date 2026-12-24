@@ -47,6 +47,7 @@ PUBLISHED = {
     "jsf-primefaces-themes": "2018-01-02",
     "jsf-primefaces-spring-security": "2018-01-17",
     "jsf-primefaces-datatable": "2018-03-03",
+    "spring-graphql-hello-world": "2018-03-15",
     "grpc-java-hello-world": "2018-05-15",
     "spring-batch-hello-world": "2018-10-20",
     "spring-batch-tasklet": "2018-10-21",

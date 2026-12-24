@@ -16,6 +16,7 @@ REPOS = {  # in this order, with these tags; the first is the main tag
     "spring-ws": ["Spring WS", "Spring", "Java"],
     "spring-jms": ["Spring JMS", "Spring", "Java"],
     "spring-batch": ["Spring Batch", "Spring", "Java"],
+    "spring-graphql": ["Spring GraphQL", "Spring", "Java"],
     "jms": ["JMS", "Java"],
     "cxf-jaxws": ["Apache CXF", "Java"],
     "jaxb": ["JAXB", "Java"],
