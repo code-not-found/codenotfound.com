@@ -1,6 +1,7 @@
 """Show the site at http://localhost:1313, refreshed on every change.
 
-Downloads the Hugo version of .hugo-version into .cache/ (Windows), so nothing needs installing.
+Fetches the theme, and downloads the Hugo version of .hugo-version into .cache/ (Windows), so nothing
+needs installing.
 Usage: python tools/preview.py [--local]    --local reads the READMEs from ../<repo>
 """
 import hashlib, io, subprocess, sys, urllib.request, zipfile
@@ -10,6 +11,20 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSION = (ROOT / ".hugo-version").read_text().strip()
 HUGO = ROOT / ".cache" / f"hugo-{VERSION}" / "hugo.exe"
 RELEASE = f"https://github.com/gohugoio/hugo/releases/download/v{VERSION}"
+
+THEME = ROOT / "themes" / "blowfish"
+
+
+def git(*args):
+    subprocess.run(["git", *args], cwd=ROOT, check=True)
+
+
+if not (THEME / "theme.toml").exists():
+    # Blowfish doesn't build with Windows line endings, so check it out again with LF.
+    git("submodule", "update", "--init", "--depth", "1")
+    git("-C", str(THEME), "config", "core.autocrlf", "false")
+    git("-C", str(THEME), "rm", "-r", "-q", "--cached", ".")
+    git("-C", str(THEME), "reset", "-q", "--hard")
 
 if not HUGO.exists():
     name = f"hugo_extended_{VERSION}_windows-amd64.zip"

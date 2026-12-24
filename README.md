@@ -6,17 +6,13 @@ The source of [codenotfound.com](https://codenotfound.com), built with [Hugo](ht
 
 ## Preview
 
-Needs Python and Git, on Windows. Hugo is downloaded into `.cache/`.
+Needs Python and Git, on Windows. The script fetches the theme, and downloads Hugo into `.cache/`.
 
 ```shell
-git config core.autocrlf false
-git submodule update --init
 python tools/preview.py
 ```
 
 Then open http://localhost:1313. Add `--local` to read the READMEs from `../<repo>`, to see changes you haven't pushed yet.
-
-If the build stops at `release-version.html`, the theme was checked out with Windows line endings: run `git -C themes/blowfish config core.autocrlf false`, delete the theme's files, and run `git -C themes/blowfish checkout -- .`.
 
 ## Publish
 
