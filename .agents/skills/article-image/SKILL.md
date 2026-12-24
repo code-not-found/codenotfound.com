@@ -1,6 +1,6 @@
 ---
 name: article-image
-description: Use when drawing, changing or checking the image of an article or topic on codenotfound.com, for example after a new tutorial was merged, when an article still shows the image of its repo, or when a new tutorial repo is added. Adds the drawing to tools/card_images.py, centres it, and checks it in light and dark mode.
+description: Use when drawing, changing or checking the image of an article or topic on codenotfound.com, for example before a new tutorial is merged, when its README check fails on a missing image, when an article still shows the image of its repo, or when a new tutorial repo is added. Adds the drawing to tools/card_images.py, centres it, and checks it in light and dark mode.
 ---
 
 # Article image
@@ -11,6 +11,8 @@ Every article and topic has one image. It's on its card, and at the top of its p
 
 - The name of the article: its folder in the tutorial repo, such as `spring-kafka-json`. For a topic, the name of the repo.
 - What it teaches: read its README, and note the one thing that sets it apart from the other articles of its topic.
+
+**The image comes before the tutorial.** It is merged here first, so read a new tutorial from its pull request: check out its branch in `../<repo>`, and add `--local` to `sync_tutorials.py` and `preview.py`. The folder name must be final, as the image is found by that name.
 
 Articles without an image of their own:
 
@@ -44,7 +46,8 @@ ls content/blog/generated | while read name; do [ -f "assets/img/tutorials/$name
 4. **Measure:** `python tools/check_images.py <name>`. Off by more than 4? Add the two numbers to the `CENTRE` table in `card_images.py`, as `"<name>": (x, y, 1)`, and repeat steps 3 and 4. If it already has an entry, add them to its numbers. The third number is the size. Something that runs off the edge on purpose counts in the measurement: centre the rest by eye.
 5. **Look** at `.cache/images.png`, next to two others of the same topic: `check_images.py` takes several names.
 6. **Look at it on the site:** `python tools/preview.py`, its card on `/blog/` and its page, in light and dark mode. Restart the preview if the old image still shows.
-7. **Show the user,** and open a pull request once they agree.
+7. **Show the user,** and open a pull request once they agree. For a new tutorial, its preview link doesn't show the article yet, so show the pages from step 6.
+8. **After the merge,** run the failed README check in the pull request of the tutorial again.
 
 ## Check
 
