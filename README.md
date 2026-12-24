@@ -12,9 +12,10 @@ Readers comment under a blog article through [giscus](https://giscus.app), which
 
 ## Add an article
 
-1. **Merge the tutorial in its repo,** with its `README.md` and a row in the table of the root README. Without that row, the build of the site stops with an error.
-2. **The next build puts it on the blog.** The title comes from the README, the description from the table, the date from the first commit, and the tags from `REPOS`.
-3. **Draw its image,** in a pull request here, with the [article-image](.agents/skills/article-image/SKILL.md) skill. Until then it uses the image of its repo.
+1. **Open a pull request for the tutorial in its repo,** with its `README.md` and a row in the table of the root README. Don't merge it yet.
+2. **Draw its image,** in a pull request here, with the [article-image](.agents/skills/article-image/SKILL.md) skill, and merge that first. The image has the name of the tutorial's folder.
+3. **Run the README check of the tutorial again, and merge the tutorial.** In `spring-security`, [this check](https://github.com/code-not-found/tutorial-checks) blocks the merge while the image, the row or the title is missing, or a link is broken. The other repos don't have it yet: there, an article without an image goes live with the image of its repo, and one without a row stops the build of the site.
+4. **The next build puts it on the blog.** The title comes from the README, the description from the table, the date from the first commit, and the tags from `REPOS`.
 
 A new tutorial repo also needs a line in `REPOS`, and an image of its own.
 
