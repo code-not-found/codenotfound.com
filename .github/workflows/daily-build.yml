@@ -1,0 +1,22 @@
+name: Daily build
+
+# Rebuilds the site on Cloudflare, to pick up README changes in the tutorial repos.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::warning::The DEPLOY_HOOK_URL secret isn't set, so nothing was built."
+            exit 0
+          fi
+          curl -sSf -o /dev/null -X POST "$DEPLOY_HOOK_URL"

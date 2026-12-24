@@ -1,0 +1,11 @@
+theme = "blowfish"
+baseURL = "https://codenotfound.com/"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+summaryLength = 0
+
+[pagination]
+  pagerSize = 100
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

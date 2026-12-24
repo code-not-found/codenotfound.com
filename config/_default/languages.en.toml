@@ -1,0 +1,14 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "CodeNotFound"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  dateFormat = "2 January 2006"
+  description = "Simple, tested Spring tutorials that show how things really work and get you started fast."
+  copyright = "© { year } CodeNotFound"
+
+[params.author]
+  name = "CodeNotFound"

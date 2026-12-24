@@ -1,0 +1,25 @@
+{{/* Home: the badge, the slogan, and the tutorials of every series. */}}
+<div class="cnf-home">
+  <section class="cnf-hero">
+    <div class="cnf-badge" aria-hidden="true">
+      <span class="cnf-light">{{ (resources.Get "img/badge-on-light.svg").Content | safeHTML }}</span>
+      <span class="cnf-dark">{{ (resources.Get "img/badge-on-dark.svg").Content | safeHTML }}</span>
+    </div>
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </div>
+  </section>
+  {{ with site.GetPage "/tutorials" }}
+    {{ range .Sections.ByWeight }}
+      <section class="cnf-series">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <ol>
+          {{ range .Pages.ByWeight }}
+            <li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span>{{ .Description }}</span></a></li>
+          {{ end }}
+        </ol>
+      </section>
+    {{ end }}
+  {{ end }}
+</div>

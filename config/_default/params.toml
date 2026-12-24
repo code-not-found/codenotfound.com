@@ -1,0 +1,36 @@
+colorScheme = "codenotfound"
+defaultAppearance = "light"
+autoSwitchAppearance = true
+enableSearch = true
+enableCodeCopy = true
+
+[header]
+  layout = "basic"
+
+[footer]
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "custom"
+  showRecent = false
+
+[article]
+  showDate = false
+  showDateUpdated = true
+  showAuthor = false
+  showBreadcrumbs = true
+  showTableOfContents = true
+  showHeadingAnchors = true
+  showPagination = true
+  invertPagination = true
+  showReadingTime = false
+  showWordCount = false
+
+[list]
+  showBreadcrumbs = true
+  showSummary = true
+  orderByWeight = true
+  groupByYear = false
