@@ -241,6 +241,8 @@ ARTICLES = {
     "message-broker": at(215, 400, envelope(250, PINK)) + arrow(360, 400, 430, 400) + at(600, 400, server(4, 300)) + arrow(770, 400, 840, 400) + at(985, 400, envelope(250)),
     "apache-cxf-feature-vs-interceptor": wire((90, 240), (1110, 240), color=SOFT) + "".join(at(x, 240, shape(box(-70, -70, 140, 140, 20))) for x in (270, 490, 710, 930)) + wire((90, 570), (1110, 570), color=SOFT)
         + at(600, 570, shape(box(-420, -120, 840, 240, 36), PINK)) + "".join(at(x, 570, path(box(-70, -70, 140, 140, 20), PAPER)) for x in (300, 500, 700, 900)),
+    "json-api": line("M430 400 H640 M640 400 C730 400 700 230 800 230 M640 400 C730 400 700 570 800 570", PINK, 26)
+        + at(320, 400, page(360, 480, at(0, -60, braces(.55, VIOLET)), rows(-120, 90, [240, 180], 60, h=24))) + "".join(at(920, y, page(240, 270, rows(-75, -10, [150, 100], 52, h=22))) for y in (230, 570)),
     "best-spring-blogs": at(330, 420, page(380, 500, rows(-130, -90, [220, 260, 180], 60, h=24), fill=SOFT), r=-10) + at(870, 420, page(380, 500, rows(-130, -90, [220, 260, 180], 60, h=24), fill=SOFT), r=10)
         + at(600, 400, page(420, 560, rows(-150, -30, [300, 240, 280, 180], 62, h=26), path("M-150 -280 H-60 V-90 L-105 -130 L-150 -90 Z", PINK))),
     "blogger-syntaxhighlighter-html-configuration": at(600, 400, window(840, 560, "".join(bar(-350 + x, -140 + r * 78, w, c, 30) for r, x, w, c in (
@@ -299,6 +301,7 @@ CENTRE = {
     "spring-jms-annotations": (-38, 21, 1),
     "spring-jms-artemis-hello-world": (-40, 0, 1),
     "spring-jms-integration-gateway": (0, 5, 1),
+    "json-api": (10, 0, 1),
     "maven": (16, 6, 1),
     "spring-jms-jmstemplate": (-6, 20, 1),
     "spring-jms-listener": (0, 55, 1),
