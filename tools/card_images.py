@@ -231,7 +231,7 @@ ARTICLES = {
 
 # Measured on the finished images: how far to move a drawing to centre it on the card, and its size.
 CENTRE = {
-    "about": (-32, 0, 1),
+    "about": (-25, -7, 1),
     "cxf-jaxws-basic-authentication": (-8, -68, 1),
     "cxf-jaxws-digital-signature": (-33, -15, 1),
     "cxf-jaxws-jetty-logging-log4j2": (-28, 0, 1),
