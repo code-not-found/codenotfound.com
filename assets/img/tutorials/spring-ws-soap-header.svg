@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 560) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="url(#slab)" /></g>
+<g transform="translate(600 410) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="url(#v)" /></g>
+<g transform="translate(600 240) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#FF7D8F" /></g>
+<g transform="translate(600 240) rotate(0) scale(1)"><path d="M-190 -6 L-40 -65 L-6 -52 L-156 7 Z" fill="#fff" /><path d="M-110 26 L110 -61 L144 -48 L-76 39 Z" fill="#fff" /></g>
+
+</svg>

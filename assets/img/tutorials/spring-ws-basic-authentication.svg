@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-594 -370)"><g transform="translate(740 370) rotate(0) scale(1.4)"><circle cx="20.0" cy="20.0" r="200" fill="#120D24" opacity=".45"/><circle cx="0" cy="0" r="200" fill="url(#v)" /><g transform="rotate(-20)" clip-path="url(#ball)" fill="none" stroke="#17122B" stroke-opacity=".32" stroke-width="8"><path d="M-200 -135 Q0 -85 200 -135 M-200 -75 Q0 -25 200 -75 M-200 -15 Q0 35 200 -15 M-200 45 Q0 95 200 45 M-200 105 Q0 155 200 105 M0 -200 V200"/><ellipse rx="75" ry="200"/><ellipse rx="146" ry="200"/></g></g>
+<g transform="translate(400 500) rotate(0) scale(1.1)"><path d="M-184 -135 H184 A26 26 0 0 1 210 -109 V109 A26 26 0 0 1 184 135 H-184 A26 26 0 0 1 -210 109 V-109 A26 26 0 0 1 -184 -135 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-184 -135 H184 A26 26 0 0 1 210 -109 V109 A26 26 0 0 1 184 135 H-184 A26 26 0 0 1 -210 109 V-109 A26 26 0 0 1 -184 -135 Z" fill="#F5F3FF" /><path d="M-164 -100 H-46 A16 16 0 0 1 -30 -84 V84 A16 16 0 0 1 -46 100 H-164 A16 16 0 0 1 -180 84 V-84 A16 16 0 0 1 -164 -100 Z" fill="#DAD1FF" /><g transform="translate(-105 12) rotate(0) scale(0.78)"><circle cx="0" cy="-48" r="46" fill="#FF7D8F" /><path d="M-84 84 A84 78 0 0 1 84 84 Z" fill="#FF7D8F" /></g>
+<path d="M10.0 -74.0 H160.0 A10.0 10.0 0 0 1 170 -64.0 V-64.0 A10.0 10.0 0 0 1 160.0 -54.0 H10.0 A10.0 10.0 0 0 1 0 -64.0 V-64.0 A10.0 10.0 0 0 1 10.0 -74.0 Z" fill="#5B36E8" /><circle cx="12" cy="0" r="11" fill="#5B36E8" /><circle cx="48" cy="0" r="11" fill="#5B36E8" /><circle cx="84" cy="0" r="11" fill="#5B36E8" /><circle cx="120" cy="0" r="11" fill="#5B36E8" /><circle cx="156" cy="0" r="11" fill="#5B36E8" /><path d="M8.0 56.0 H102.0 A8.0 8.0 0 0 1 110 64.0 V64.0 A8.0 8.0 0 0 1 102.0 72.0 H8.0 A8.0 8.0 0 0 1 0 64.0 V64.0 A8.0 8.0 0 0 1 8.0 56.0 Z" fill="#A48FFF" /></g>
+</g>
+</svg>

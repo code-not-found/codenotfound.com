@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-600 -390)"><path d="M260 110 H940 A40 40 0 0 1 980 150 V630 A40 40 0 0 1 940 670 H260 A40 40 0 0 1 220 630 V150 A40 40 0 0 1 260 110 Z" transform="translate(20 20)" fill="#120D24" opacity=".45"/>
+<path d="M260 110 H940 A40 40 0 0 1 980 150 V630 A40 40 0 0 1 940 670 H260 A40 40 0 0 1 220 630 V150 A40 40 0 0 1 260 110 Z" fill="url(#v)"/>
+<path d="M260 110 H940 A40 40 0 0 1 980 150 V630 A40 40 0 0 1 940 670 H260 A40 40 0 0 1 220 630 V150 A40 40 0 0 1 260 110 Z" clip-path="url(#right)" fill="#17122B" opacity=".18"/>
+<path d="M220 210 V150 A40 40 0 0 1 260 110 H940 A40 40 0 0 1 980 150 V210 Z" fill="#DAD1FF"/><g fill="#5B36E8"><circle cx="275" cy="160" r="15" fill="#FF7D8F"/><circle cx="325" cy="160" r="15"/><circle cx="375" cy="160" r="15"/></g>
+<g transform="translate(600 440) scale(1)" fill="none" stroke="#fff" stroke-width="44"><path d="M-60 -140 H-130 V-50 L-180 0 L-130 50 V140 H-60"/><path d="M60 -140 H130 V-50 L180 0 L130 50 V140 H60"/></g></g>
+</svg>

@@ -1,27 +1,58 @@
-h1, h2, h3, .cnf-series strong { font-family: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; }
 
-.cnf-dark, .dark .cnf-light { display: none; }
-.dark .cnf-dark { display: inline; }
+/* The logo next to the site name in the header. */
+span.logo svg { display: block; width: 2.25rem; height: 2.25rem; }
 
-.cnf-hero { display: flex; align-items: center; gap: 2.5rem; padding: 3rem 0 3.5rem; }
-.cnf-badge { flex: 0 0 12rem; }
-.cnf-badge svg { width: 100%; height: auto; }
-.cnf-hero h1 { font-size: clamp(2.75rem, 8vw, 4.5rem); font-weight: 700; line-height: 1; }
-.cnf-hero p { margin-top: 1rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.6; }
+/* Cards show the reading time, not when the tutorial was updated. */
+article[class*="article-link--"] header + div > div:first-child > :not(:last-child) { display: none; }
 
-.cnf-series { margin-bottom: 3rem; }
-.cnf-series h2 { font-size: 1.75rem; font-weight: 700; }
-.cnf-series h2 a:hover, .cnf-series li a:hover strong { color: rgb(var(--color-primary-600)); }
-.dark .cnf-series h2 a:hover, .dark .cnf-series li a:hover strong { color: rgb(var(--color-primary-400)); }
-.cnf-series ol { margin-top: 1rem; border-top: 1px solid rgb(var(--color-neutral-300)); }
-.dark .cnf-series ol, .dark .cnf-series li { border-color: rgb(var(--color-neutral-700)); }
-.cnf-series li { border-bottom: 1px solid rgb(var(--color-neutral-300)); }
-.cnf-series li a { display: block; padding: 1.25rem 0; }
-.cnf-series strong { display: block; font-size: 1.2rem; font-weight: 600; }
-.cnf-series span { display: block; margin-top: 0.35rem; max-width: 44rem; line-height: 1.6; color: rgb(var(--color-neutral-600)); }
-.dark .cnf-series span { color: rgb(var(--color-neutral-400)); }
+/* An article fills the page: the theme keeps it narrow, to leave room for a table of contents.
+   On a wide screen the text is a bit larger, so that the lines stay readable. */
+#single_header,
+#single_header ~ footer,
+#single_header ~ section > div,
+#single_header ~ section .article-content { width: 100%; max-width: none; }
+@media (min-width: 1024px) { .article-content { font-size: 1.125rem; } }
 
-@media (max-width: 640px) {
-  .cnf-hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 1.5rem; }
-  .cnf-badge { flex-basis: auto; width: 8rem; }
+/* The background of the drawings, on the cards and at the top of a page: soft in light mode, deep in dark mode. */
+:root { --band: #bbaef1, #cfc4fe; --glow: radial-gradient(closest-side, rgb(255 255 255 / .15), transparent); }
+.dark { --band: #17122b, #3a2394; --glow: radial-gradient(closest-side, rgb(133 104 255 / .5), transparent); }
+.thumbnail_card, .thumbnail_card_related { background: var(--glow), linear-gradient(to bottom right, var(--band)); }
+
+/* The image at the top of an article: the whole drawing stands above the title, on a violet band.
+   It scrolls along, and the theme fades it out. */
+div:has(> #main-content #hero-background) { position: static; }
+#hero { height: 165px; }
+#hero-background {
+  position: absolute;
+  width: 100%;
+  height: 285px;
+  background: var(--glow) center 60% / 700px 420px no-repeat, linear-gradient(to right, var(--band));
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
+  mask-image: linear-gradient(to bottom, black 85%, transparent);
 }
+#background-image {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  max-width: none;
+  height: 180px;
+  transform: translateX(-50%);
+}
+@media (min-width: 768px) {
+  #hero { height: 235px; }
+  #hero-background { height: 355px; }
+  #background-image { top: 82px; height: 240px; }
+}
+@media print { #hero { display: none; } }
+
+/* On a phone, two things made the page wider than the screen: a very long word, and the theme's hidden
+   "opens in a new tab" note at a link in a wide table. */
+.article-content { overflow-wrap: break-word; }
+.article-content :is(td, th) { position: relative; }
+
+/* In light mode the page is a very light grey, with the cards and the code in white on top. */
+html:not(.dark) body { background-color: #f4f4f7; }
+html:not(.dark) #landing-hero-background > div { background-color: rgb(244 244 247 / .6); }
+html:not(.dark) article[class*="article-link--"],
+html:not(.dark) .article-content :is(.highlight, .highlight pre, .chroma) { background-color: #fff; }

@@ -1,0 +1,9 @@
+{{/* The drawing above the title, on the band from custom.css. The theme's script fades it out while scrolling. */}}
+{{ with .Params.featureimage }}
+  {{ $fade := resources.Get "js/hero-scroll-fade.js" | minify | fingerprint "sha512" }}
+  <div id="hero"></div>
+  <div id="hero-background" class="inset-x-0 top-0 single_hero_background nozoom">
+    <img id="background-image" src="{{ (resources.Get .).RelPermalink }}" alt="" decoding="async" fetchpriority="high">
+  </div>
+  <script src="{{ $fade.RelPermalink }}" integrity="{{ $fade.Data.Integrity }}" data-hero-id="hero-background" data-fade-distance="500"></script>
+{{ end }}

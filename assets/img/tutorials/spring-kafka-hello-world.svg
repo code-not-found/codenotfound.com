@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(0.88) translate(-600 -400)"><g transform="translate(280 400) rotate(0) scale(1)"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="url(#v)" /></g>
+<g transform="translate(160 0) rotate(0) scale(1)"><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="url(#v)" /></g>
+<g transform="translate(320 0) rotate(0) scale(1)"><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="url(#v)" /></g>
+<g transform="translate(480 0) rotate(0) scale(1)"><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="url(#v)" /></g>
+<g transform="translate(640 0) rotate(0) scale(1)"><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-52 -110 H52 A18 18 0 0 1 70 -92 V92 A18 18 0 0 1 52 110 H-52 A18 18 0 0 1 -70 92 V-92 A18 18 0 0 1 -52 -110 Z" fill="#FF7D8F" /></g>
+</g>
+<path d="M20 400 L149.4 400.0" fill="none" stroke="#fff" stroke-width="16" /><path d="M190 400 L148.4 430.0 L148.4 370.0 Z" fill="#fff" /><path d="M1010 400 L1139.4 400.0" fill="none" stroke="#fff" stroke-width="16" /><path d="M1180 400 L1138.4 430.0 L1138.4 370.0 Z" fill="#fff" /></g>
+</svg>

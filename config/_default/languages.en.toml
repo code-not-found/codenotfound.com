@@ -12,3 +12,8 @@ title = "CodeNotFound"
 
 [params.author]
   name = "CodeNotFound"
+  image = "img/icon.svg"
+  links = [
+    { github = "https://github.com/code-not-found" },
+    { stack-overflow = "https://stackoverflow.com/users/code-not-found" },
+  ]

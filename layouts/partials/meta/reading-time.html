@@ -1,0 +1,5 @@
+{{- /* The README's own "About N minutes to read" when it has one, so both say the same. Otherwise Hugo's count. */ -}}
+<span title="{{ i18n "article.reading_time_title" }}">
+  {{- i18n "article.reading_time" (.Params.minutes | default .ReadingTime) -}}
+</span>
+{{- /* Trim EOF */ -}}

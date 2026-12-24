@@ -1,15 +1,32 @@
-"""Turn the READMEs of the tutorial repos into pages under content/tutorials/.
+"""Turn the READMEs of the tutorial repos into pages.
 
-The README stays the only source: the generated pages are git-ignored.
+The root README of a repo becomes content/topics/<repo>/, and the README of each module a blog article in
+content/blog/generated/<module>/. The READMEs stay the only source: the generated pages are git-ignored.
 Usage: python tools/sync_tutorials.py            READMEs from GitHub, default branch
        python tools/sync_tutorials.py --local    READMEs from ../<repo>, to preview unpushed work
 """
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 
-REPOS = ["spring-security"]  # each one becomes a series
+from published import PUBLISHED
+
+REPOS = {  # in this order, with these tags; the first is the main tag
+    "spring-security": ["Spring Security", "Spring", "Java"],
+    "spring-kafka": ["Spring Kafka", "Spring", "Java"],
+    "spring-ws": ["Spring WS", "Spring", "Java"],
+    "spring-jms": ["Spring JMS", "Spring", "Java"],
+    "spring-batch": ["Spring Batch", "Spring", "Java"],
+    "jms": ["JMS", "Java"],
+    "cxf-jaxws": ["Apache CXF", "Java"],
+    "jaxb": ["JAXB", "Java"],
+    "jsf-primefaces": ["PrimeFaces", "Java"],
+    "grpc-java": ["gRPC", "Java"],
+}
 OWNER = "https://github.com/code-not-found"
 ROOT = Path(__file__).resolve().parent.parent
+TOPICS = ROOT / "content" / "topics"
+ARTICLES = ROOT / "content" / "blog" / "generated"
+ASK = re.compile(r"\[open an issue or start a discussion[^]]*\]\([^)]*\)")  # on the site, readers can comment instead
 FENCE = re.compile(r"(^```.*?^```[ \t]*$)", re.S | re.M)
 
 
@@ -44,8 +61,13 @@ def plain(text):
 
 def page(path, meta, body):
     path.parent.mkdir(parents=True, exist_ok=True)
-    front = "".join(f"{key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in meta.items() if value)
+    front = "".join(f"{key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in meta.items() if value not in (None, ""))
     path.write_text(f"---\n{front}---\n\n{body}", encoding="utf-8", newline="\n")
+
+
+def image(*names):
+    """The card image: the first of these that exists in assets/img/tutorials/."""
+    return next((f"img/tutorials/{n}.svg" for n in names if (ROOT / f"assets/img/tutorials/{n}.svg").exists()), None)
 
 
 def convert(body, readme, repo, name, modules, out):
@@ -66,9 +88,9 @@ def convert(body, readme, repo, name, modules, out):
             return f"![{label}]({source.name})"
         module = rel.removesuffix("/README.md")
         if rel == "README.md":
-            return f"[{label}](/tutorials/{name}/{anchor})"
+            return f"[{label}](/topics/{name}/{anchor})"
         if module in modules:
-            return f"[{label}](/tutorials/{name}/{module}/{anchor})"
+            return f"[{label}](/blog/{module}/{anchor})"
         kind = "tree" if source.is_dir() else "blob"
         return f"[{label}]({OWNER}/{name}/{kind}/HEAD/{rel}{anchor})"
 
@@ -83,8 +105,7 @@ def convert(body, readme, repo, name, modules, out):
 
 def sync(name):
     repo = fetch(name)
-    out = ROOT / "content" / "tutorials" / name
-    shutil.rmtree(out, ignore_errors=True)
+    out = TOPICS / name
     root_readme = repo / "README.md"
     title, body = split_title(root_readme.read_text(encoding="utf-8"), root_readme)
 
@@ -95,22 +116,36 @@ def sync(name):
     if missing:
         sys.exit(f"{name}: not in the root README's table: {', '.join(sorted(missing))}")
 
-    intro = re.sub(r"^\[!\[.*\n", "", body.split("\n## Tutorials")[0], flags=re.M).strip() + "\n"
-    page(out / "_index.md", {"title": title, "weight": REPOS.index(name) + 1},
-         convert(intro, root_readme, repo, name, modules, out))
+    body = re.sub(r"^\[!\[.*\n", "", body, flags=re.M).strip() + "\n"  # without the badges
+    description = plain(body.split("\n\n")[0])
+    page(out / "index.md",
+         {"title": title.removesuffix(" Tutorials"), "description": description, "summary": description, "showSummary": True,
+          "showReadingTime": False, "tags": REPOS[name], "topic": REPOS[name][0], "featureimage": image(name),
+          "weight": list(REPOS).index(name) + 1},
+         convert(body, root_readme, repo, name, modules, out))
 
-    for weight, (module, description) in enumerate(rows, 1):
+    for place, (module, description) in enumerate(rows):
         readme = repo / module / "README.md"
         title, body = split_title(readme.read_text(encoding="utf-8"), readme)
         dates = git(repo, "log", "--format=%cs", "--", module).splitlines() or [""]
+        published = PUBLISHED.get(module) or dates[-1]
+        if published:  # on the same day, the order of the table decides
+            published += f"T00:{place:02}:00Z"
         source = f"The complete source code is [on GitHub]({OWNER}/{name}/tree/HEAD/{module}).\n\n"
-        target = out / module
+        target = ARTICLES / module
+        read = re.search(r"^[*-] About (\d+) minutes? to read$", body, re.M)
         page(target / "index.md",
-             {"title": title, "description": plain(description), "summary": plain(description),
-              "date": dates[-1], "lastmod": dates[0], "weight": weight},
-             source + convert(body, readme, repo, name, modules, target))
-    print(f"{name}: {len(rows)} tutorials")
+             {"title": title, "url": f"/blog/{module}/", "description": plain(description), "summary": plain(description),
+              "date": published, "lastmod": dates[0], "minutes": read and int(read[1]),
+              "tags": REPOS[name], "topic": REPOS[name][0], "featureimage": image(module, name)},
+             source + convert(ASK.sub("leave a comment below", body), readme, repo, name, modules, target))
+    print(f"{name}: {len(rows)} articles")
 
 
+for old in [ARTICLES, *(path for path in TOPICS.iterdir() if path.is_dir())]:
+    shutil.rmtree(old, ignore_errors=True)
 for repo_name in REPOS:
     sync(repo_name)
+unknown = [module for module in PUBLISHED if not (ARTICLES / module).exists()]
+if unknown:
+    sys.exit(f"published.py: no such article: {', '.join(unknown)}")

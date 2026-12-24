@@ -1,0 +1,13 @@
+{{/* The articles as cards, newest first. */}}
+{{ define "main" }}
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+    <p class="mt-1 mb-10 text-neutral-500 dark:text-neutral-400">{{ .Description }}</p>
+  </header>
+  <section class="w-full grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+    {{ range (.Paginate (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate.Reverse).Pages }}
+      {{ partial "article-link/card.html" . }}
+    {{ end }}
+  </section>
+  {{ partial "pagination.html" . }}
+{{ end }}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) scale(1) translate(-600 -345)"><g transform="translate(600 460) rotate(0) scale(1)"><path d="M-193.6 -145.20000000000002 H193.6 A26.4 26.4 0 0 1 220.0 -118.80000000000001 V118.80000000000001 A26.4 26.4 0 0 1 193.6 145.20000000000002 H-193.6 A26.4 26.4 0 0 1 -220.0 118.80000000000001 V-118.80000000000001 A26.4 26.4 0 0 1 -193.6 -145.20000000000002 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-193.6 -145.20000000000002 H193.6 A26.4 26.4 0 0 1 220.0 -118.80000000000001 V118.80000000000001 A26.4 26.4 0 0 1 193.6 145.20000000000002 H-193.6 A26.4 26.4 0 0 1 -220.0 118.80000000000001 V-118.80000000000001 A26.4 26.4 0 0 1 -193.6 -145.20000000000002 Z" fill="url(#v)" /><path d="M-202.4 -127.77600000000001 L0 29.040000000000006 L202.4 -127.77600000000001" fill="none" stroke="#fff" stroke-width="19.8" /></g>
+<path d="M290 440 V390 A310 290 0 0 1 910 390 V440" fill="none" stroke="#fff" stroke-width="40" /><g transform="translate(290 490) rotate(0) scale(1)"><path d="M-10 -120 H10 A50 50 0 0 1 60 -70 V70 A50 50 0 0 1 10 120 H-10 A50 50 0 0 1 -60 70 V-70 A50 50 0 0 1 -10 -120 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-10 -120 H10 A50 50 0 0 1 60 -70 V70 A50 50 0 0 1 10 120 H-10 A50 50 0 0 1 -60 70 V-70 A50 50 0 0 1 -10 -120 Z" fill="#FF7D8F" /></g>
+<g transform="translate(910 490) rotate(0) scale(1)"><path d="M-10 -120 H10 A50 50 0 0 1 60 -70 V70 A50 50 0 0 1 10 120 H-10 A50 50 0 0 1 -60 70 V-70 A50 50 0 0 1 -10 -120 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-10 -120 H10 A50 50 0 0 1 60 -70 V70 A50 50 0 0 1 10 120 H-10 A50 50 0 0 1 -60 70 V-70 A50 50 0 0 1 -10 -120 Z" fill="#FF7D8F" /></g>
+</g>
+</svg>

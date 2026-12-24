@@ -1,8 +1,10 @@
 # Generated from the tutorial repos by tools/sync_tutorials.py
-/content/tutorials/*/
+/content/blog/generated/
+/content/topics/*/
 /.cache/
 /public/
 /resources/
 .hugo_build.lock
 /.wrangler/
 /node_modules/
+__pycache__/
