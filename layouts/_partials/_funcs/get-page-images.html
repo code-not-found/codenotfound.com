@@ -1,0 +1,8 @@
+{{/* The image that shows when a page is shared. Replaces Hugo's own partial, which its Open Graph and Twitter
+     templates call: social networks don't accept the SVG of featureimage, so this gives its JPEG, made by
+     tools/social_images.py. A page without one gets the logo. */}}
+{{ $image := resources.Get "img/social/codenotfound.jpg" }}
+{{ with .Params.featureimage }}
+  {{ $image = resources.Get (printf "img/social/%s.jpg" (path.BaseName .)) | default $image }}
+{{ end }}
+{{ return slice (dict "Image" $image "Permalink" $image.Permalink) }}

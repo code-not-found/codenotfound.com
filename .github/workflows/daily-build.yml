@@ -1,22 +1,31 @@
 name: Daily build
 
 # Rebuilds the site on Cloudflare, to pick up README changes in the tutorial repos.
+# Cloudflare doesn't tell anyone when a build fails, so this builds the site here first: GitHub emails a failed run.
 on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - env:
+      - uses: actions/checkout@v7
+
+      - name: Test the build
+        run: bash tools/build.sh
+
+      - name: Build and publish on Cloudflare
+        env:
           DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$DEPLOY_HOOK_URL" ]; then
-            echo "::warning::The DEPLOY_HOOK_URL secret isn't set, so nothing was built."
-            exit 0
+            echo "::error::The DEPLOY_HOOK_URL secret isn't set, so nothing was published."
+            exit 1
           fi
           curl -sSf -o /dev/null -X POST "$DEPLOY_HOOK_URL"

@@ -108,28 +108,23 @@ def sync(name):
     repo = fetch(name)
     out = TOPICS / name
     root_readme = repo / "README.md"
-    title, body = split_title(root_readme.read_text(encoding="utf-8"), root_readme)
+    topic, intro = split_title(root_readme.read_text(encoding="utf-8"), root_readme)
 
     # The tutorials table in the root README gives the order and the descriptions.
-    rows = re.findall(r"^\| \[[^]]+\]\(([^)/]+)/README\.md\) \| (.+?) \|$", body, re.M)
+    rows = re.findall(r"^\| \[[^]]+\]\(([^)/]+)/README\.md\) \| (.+?) \|$", intro, re.M)
     modules = [module for module, _ in rows]
     missing = {p.parent.name for p in repo.glob("*/README.md")} - set(modules)
     if missing:
         sys.exit(f"{name}: not in the root README's table: {', '.join(sorted(missing))}")
 
-    body = re.sub(r"^\[!\[.*\n", "", body, flags=re.M).strip() + "\n"  # without the badges
-    description = plain(body.split("\n\n")[0])
-    page(out / "index.md",
-         {"title": title.removesuffix(" Tutorials"), "description": description, "summary": description, "showSummary": True,
-          "showReadingTime": False, "tags": REPOS[name], "topic": REPOS[name][0], "featureimage": image(name),
-          "weight": list(REPOS).index(name) + 1},
-         convert(body, root_readme, repo, name, modules, out))
-
+    dates = []  # of each tutorial: published, updated
     for place, (module, description) in enumerate(rows):
         readme = repo / module / "README.md"
         title, body = split_title(readme.read_text(encoding="utf-8"), readme)
-        dates = git(repo, "log", "--format=%cs", "--", module).splitlines() or [""]
-        published = PUBLISHED.get(module) or dates[-1]
+        commits = [line.split(" ", 1) for line in git(repo, "log", "--format=%cs %an", "--", module).splitlines()] or [["", ""]]
+        updated = next((date for date, author in commits if not author.endswith("[bot]")), commits[0][0])  # not by Dependabot
+        published = PUBLISHED.get(module) or commits[-1][0]
+        dates.append((published, updated))
         if published:  # on the same day, the order of the table decides
             published += f"T00:{place:02}:00Z"
         source = f"The complete source code is [on GitHub]({OWNER}/{name}/tree/HEAD/{module}).\n\n"
@@ -137,9 +132,18 @@ def sync(name):
         read = re.search(r"^[*-] About (\d+) minutes? to read$", body, re.M)
         page(target / "index.md",
              {"title": title, "url": f"/blog/{module}/", "description": plain(description), "summary": plain(description),
-              "date": published, "lastmod": dates[0], "minutes": read and int(read[1]),
+              "date": published, "lastmod": updated, "minutes": read and int(read[1]),
               "tags": REPOS[name], "topic": REPOS[name][0], "featureimage": image(module, name)},
              source + convert(ASK.sub("leave a comment below", body), readme, repo, name, modules, target))
+    # The topic: as old as its first tutorial, and updated with the last one.
+    intro = re.sub(r"^\[!\[.*\n", "", intro, flags=re.M).strip() + "\n"  # without the badges
+    description = plain(intro.split("\n\n")[0])
+    page(out / "index.md",
+         {"title": topic.removesuffix(" Tutorials"), "description": description, "summary": description, "showSummary": True,
+          "showReadingTime": False, "tags": REPOS[name], "topic": REPOS[name][0], "featureimage": image(name),
+          "weight": list(REPOS).index(name) + 1,
+          "date": min((published for published, _ in dates), default=None), "lastmod": max((updated for _, updated in dates), default=None)},
+         convert(intro, root_readme, repo, name, modules, out))
     print(f"{name}: {len(rows)} articles")
 
 

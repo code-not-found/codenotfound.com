@@ -86,7 +86,7 @@ def chain():
         front, side = ("#FF7D8F", "#C2183C") if i == 5 else ("url(#slab)", "#17122B")
         slabs += (f'<g transform="translate({120 + i * 145} 0)"><path d="M16 184 L112 144 V664 L32 704 Z" fill="#120D24" opacity=".4"/>'
                   f'<path d="M0 170 L80 130 V650 L0 690 Z" fill="{front}"/><path d="M80 130 L98 138 V658 L80 650 Z" fill="{side}"/></g>\n')
-    return slabs + """<path d="M0 410 H870" stroke="#A48FFF" stroke-width="40" opacity=".3"/><path d="M0 410 H870" stroke="#fff" stroke-width="12"/>
+    return slabs + """<path d="M-400 410 H870" stroke="#A48FFF" stroke-width="40" opacity=".3"/><path d="M-400 410 H870" stroke="#fff" stroke-width="12"/>
 <circle cx="865" cy="410" r="74" fill="#fff"/><path d="M838 383 L892 437 M892 383 L838 437" stroke="#C2183C" stroke-width="18"/>"""
 
 
@@ -190,7 +190,7 @@ ARTICLES = {
     "jms-activemq-priority": at(100, 500, shape(box(0, -120, 820, 240, 34), SLAB), "".join(at(120 + i * 195, 0, envelope(165)) for i in range(4))) + line("M230 330 Q230 200 420 200 H830", SOFT, 14, 'stroke-dasharray="32 20"') + at(890, 210, envelope(300, PINK, INK), at(125, -90, disc(0, 0, 56), line("M-26 6 L0 -20 L26 6 M-26 32 L0 6 L26 32", RED, 13))) + arrow(950, 500, 1140, 500, width=22),
 
     # Apache CXF: plugs, contracts and servers
-    "cxf-jaxws-spring-boot": at(0, 400, shape("M0 -28 H190 V28 H0 Z", SLAB), shape("M190 -110 A40 40 0 0 1 230 -150 H400 V150 H230 A40 40 0 0 1 190 110 Z"), shape("M400 -95 H530 V-45 H400 Z", PINK), shape("M400 45 H530 V95 H400 Z", PINK))
+    "cxf-jaxws-spring-boot": at(0, 400, shape("M-400 -28 H190 V28 H-400 Z", SLAB), shape("M190 -110 A40 40 0 0 1 230 -150 H400 V150 H230 A40 40 0 0 1 190 110 Z"), shape("M400 -95 H530 V-45 H400 Z", PINK), shape("M400 45 H530 V95 H400 Z", PINK))
         + at(850, 400, shape(box(-250, -270, 500, 540, 50)), path(box(-215, -95, 80, 50, 8), INK), path(box(-215, 45, 80, 50, 8), INK), line("M-15 -75 A105 105 0 1 0 105 -75 M45 -125 V10", "#fff", 34, 'stroke-linecap="round"')),
     "cxf-jaxws-jetty-xml-config": at(340, 400, page(400, 520, at(0, -30, tag(.95, PINK)), rows(-130, 130, [260, 180], 50, h=22))) + arrow(570, 400, 692, 400, width=20) + at(920, 400, server(), s=1.1),
     "cxf-jaxws-soap-header": at(600, 420, letter(540, dashed=True)),
@@ -217,12 +217,12 @@ ARTICLES = {
     "jsf-primefaces-datatable": at(600, 400, window(640, 560, at(0, -30, table(), pages())), s=1.12),
     "jsf-primefaces-datatable-mysql": at(420, 370, window(640, 560, at(0, -30, table(), pages())), s=.92) + at(860, 490, database(top=PINK), s=1.1),
     "jsf-primefaces-spring-security": at(480, 390, window(640, 560, at(-60, 0, form())), s=1.05) + at(860, 460, shield(line("M-80 5 L-20 65 L90 -60", PINK, 40)), s=1.05),
-    "jsf-login-servlet-filter": wire((0, 400), (420, 400)) + at(880, 400, window(520, 440, at(0, 30, form(300), s=.95))) + at(400, 400, shape("M-70 -250 L90 -310 V250 L-70 310 Z"), path("M90 -310 L122 -296 V264 L90 250 Z", DEEP), disc(8, -30, 44, PINK), path("M-12 -14 H28 L42 90 H-26 Z", PINK)) + arrow(538, 400, 604, 400),
+    "jsf-login-servlet-filter": wire((-400, 400), (420, 400)) + at(880, 400, window(520, 440, at(0, 30, form(300), s=.95))) + at(400, 400, shape("M-70 -250 L90 -310 V250 L-70 310 Z"), path("M90 -310 L122 -296 V264 L90 250 Z", DEEP), disc(8, -30, 44, PINK), path("M-12 -14 H28 L42 90 H-26 Z", PINK)) + arrow(538, 400, 604, 400),
     "jsf-primefaces-unit-testing-selenium": at(600, 400, window(620, 420, path(box(-250, -90, 220, 100, 14), PALE), path(box(30, -90, 220, 100, 14), PALE), path(box(-250, 60, 220, 90, 14), PINK), bar(-200, 105, 120, "#fff", 20))) + line("M170 240 V110 H300 M900 110 H1030 V240 M1030 560 V690 H900 M300 690 H170 V560", "#fff", 24) + at(860, 540, ok(95)) + at(480, 510, cursor(), s=.9),
     "jsf-primefaces-standalone-tomcat": at(330, 400, package(), s=1.45) + arrow(577, 400, 702, 400, width=24) + at(930, 400, server(), s=1.1),
     "jsf-primefaces-apache-tomcat": at(600, 390, window(760, 560, at(0, 40, cat(), s=1.25))),
     "jsf-primefaces-jetty": at(600, 270, window(520, 340, at(0, 34, braces(.6, VIOLET)))) + "".join(at(x, 610, shape(box(-24, -110, 48, 230, 8), DEEP)) for x in (300, 500, 700, 900)) + shape(box(200, 470, 800, 60, 12), PINK) + line("M330 470 V530 M460 470 V530 M590 470 V530 M720 470 V530 M850 470 V530", RED, 8)
-        + line("M-20 680 q50 -50 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0", SOFT, 20),
+        + line("M-420 680 q50 -50 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0", SOFT, 20),
     "jsf-primefaces-wildfly": at(600, 390, window(760, 560, at(0, 45, "".join(f'<g transform="scale({k} 1)">' + path("M10 -30 C70 -180 260 -190 280 -105 C290 -35 140 30 10 -30 Z", BRIGHT) + path("M10 -10 C120 0 220 50 190 105 C160 150 50 90 10 -10 Z", SOFT) + "</g>" for k in (1, -1)),
         path("M-48 -30 A48 48 0 0 1 48 -30 V80 A48 90 0 0 1 -48 80 Z", INK), line("M-46 15 H46 M-46 60 H46 M-40 105 H40", PINK, 18), disc(0, -92, 44, DEEP), disc(-20, -100, 11), disc(20, -100, 11), line("M-18 -130 L-50 -165 M18 -130 L50 -165", INK, 11)))),
     "jsf-primefaces-open-liberty": at(600, 390, window(760, 560, at(0, 30, path("M0 -190 C70 -120 95 -70 60 -10 H-60 C-95 -70 -40 -90 0 -190 Z", PINK), path("M0 -110 C34 -70 40 -40 26 -10 H-26 C-44 -44 -14 -60 0 -110 Z", "#fff"), path("M-95 -10 H95 L70 40 H-70 Z", DEEP), path("M-42 40 H42 L22 200 H-22 Z", VIOLET)),
