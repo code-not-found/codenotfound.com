@@ -4,7 +4,11 @@ The source of [codenotfound.com](https://codenotfound.com), built with [Hugo](ht
 
 **The tutorials aren't edited here.** `tools/sync_tutorials.py` generates pages from the READMEs of the tutorial repos in its `REPOS` list: the root README of a repo becomes a page under Topics, and the README of each module an article on the blog. The pages are git-ignored.
 
-An article without code goes in `content/blog/<name>/index.md`.
+An article without code goes in `content/blog/<name>/index.md`. So do the articles of the old blog that have no maintained tutorial repo:
+
+- They keep their original text and dates. Only typos, dead links and wrong facts are corrected.
+- An outdated one starts with an `[!IMPORTANT]` note, "This is an older guide". It says for which version, and what to use today.
+- Guides of one kind share an image, named in `featureimage`.
 
 The blog shows the newest article first. A new article is dated automatically, on its first commit in the tutorial repo. `tools/published.py` holds the publish dates of the older ones, and can overrule a date.
 
@@ -28,7 +32,7 @@ A new tutorial repo also needs a line in `REPOS`, and an image of its own.
 | Violet `#6D4AFF` on greys, dark by default | `assets/css/schemes/codenotfound.css`, `params.toml` |
 | Chakra Petch for headings, the system font for text | `layouts/partials/extend-head.html`, `custom.css` |
 | Light mode: a light grey page (`#F4F4F7`) with white cards and code, as pure white was too bright | `custom.css` |
-| Images: one per topic and article, with one pink accent (`#FF7D8F`). The background isn't in the drawing, as it's soft violet in light mode and deep violet in dark mode | `tools/card_images.py`, `--band` in `custom.css` |
+| Images: one per topic and article, with one small pink accent (`#FF7D8F`). The background isn't in the drawing, as it's soft violet in light mode and deep violet in dark mode | `tools/card_images.py`, `--band` in `custom.css` |
 | The image stands above the title, on a low band, so that the first lines of text show without scrolling | `layouts/partials/hero/background.html`, `custom.css` |
 | Articles take the full width, without a menu on the right | `custom.css`, `showTableOfContents` in `params.toml` |
 | Comments on the blog articles only, before the related articles | `comments` in `content/blog/_index.md`, `layouts/partials/related.html` |
@@ -58,6 +62,8 @@ Cloudflare Workers builds and hosts the site (`wrangler.jsonc`, `tools/build.sh`
 - **Every day,** `daily-build.yml` rebuilds the site through a Cloudflare deploy hook, to pick up README changes in the tutorial repos. The hook's URL is the `DEPLOY_HOOK_URL` secret. GitHub pauses this schedule after 60 days without activity in this repo.
 
 `static/_headers` keeps the `workers.dev` addresses out of search engines. codenotfound.com can always be indexed.
+
+`static/_redirects` sends the addresses of the old blog to the new pages. **When you rename a tutorial or a topic, change its address there too.**
 
 ## Update Blowfish
 

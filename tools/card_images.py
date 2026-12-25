@@ -257,7 +257,7 @@ ARTICLES = {
 
 # Measured on the finished images: how far to move a drawing to centre it on the card, and its size.
 CENTRE = {
-    "about": (-25, -7, 1),
+    "about": (-5, 2, 1),
     "apache-cxf-feature-vs-interceptor": (0, -30, 1),
     "best-spring-blogs": (6, -8, 1),
     "cxf-jaxws-basic-authentication": (-8, -68, 1),
@@ -330,12 +330,12 @@ CENTRE = {
 }
 
 
-ABOUT = (  # the About page: code, stand-up comedy and toy bricks
-    at(600, 350, shape(box(-300, -220, 600, 410, 30), INK), path(box(-272, -192, 544, 354, 10), GRADIENT), at(0, -15, braces(.8)))
-    + at(600, 565, shape("M-300 -25 H300 L375 45 A20 20 0 0 1 360 70 H-360 A20 20 0 0 1 -375 45 Z", PALE), path(box(-70, -25, 140, 22, 8), SOFT))
-    + at(255, 440, shape("M-34 20 H34 L20 250 H-20 Z", PAPER), shape(box(-72, -130, 144, 160, 72), BRIGHT),
-         line("M-60 -78 H60 M-70 -44 H70 M-60 -10 H60 M-36 -116 V18 M0 -128 V28 M36 -116 V18", INK, 7, 'opacity=".45"'), path(box(-80, 12, 160, 34, 12), DEEP), r=-18)
-    + at(945, 580, "".join(shape(box(x, -96, 74, 50, 8), PINK) for x in (-112, 38)), shape(box(-140, -60, 280, 140, 12), PINK)))
+ABOUT = (  # the About page: an astronaut, with code in the visor
+    "".join(at(x, y, path("M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z", "#fff"), s=size) for x, y, size in ((205, 210, 1), (985, 170, 1.3), (1010, 470, .8), (230, 490, .7)))
+    + at(600, 400, line("M150 -190 L215 -270", PALE, 18), disc(220, -277, 26, PINK),
+         shape("M-270 300 V230 A130 130 0 0 1 -140 100 H140 A130 130 0 0 1 270 230 V300 Z", PALE), shape(box(-285, -90, 70, 150, 28), BRIGHT), shape(box(215, -90, 70, 150, 28), BRIGHT),
+         shape(box(-240, -245, 480, 430, 190), PAPER), path(box(-185, -170, 370, 275, 120), INK), line("M-150 -65 A95 95 0 0 1 -70 -138", BRIGHT, 16, 'stroke-linecap="round"'), at(0, -32, braces(.55)),
+         path(box(-75, 215, 150, 56, 14), SOFT), disc(-38, 243, 13), disc(0, 243, 13, VIOLET), disc(38, 243, 13)))
 
 
 def write(name, body):

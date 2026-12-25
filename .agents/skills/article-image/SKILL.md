@@ -14,7 +14,9 @@ Every article and topic has one image. It's on its card, and at the top of its p
 
 **The image comes before the tutorial.** It is merged here first, so read a new tutorial from its pull request: check out its branch in `../<repo>`, and add `--local` to `sync_tutorials.py` and `preview.py`. The folder name must be final, as the image is found by that name.
 
-Articles without an image of their own:
+**Guides of one kind can share an image.** This is only for articles in `content/blog/`, such as the JDK installation guides: `featureimage` in their front matter names the image, such as `img/tutorials/java-install.svg`. Look for one that fits before you draw a new one.
+
+Tutorials without an image of their own:
 
 ```shell
 python tools/sync_tutorials.py
