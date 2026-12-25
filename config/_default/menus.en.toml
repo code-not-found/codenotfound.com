@@ -24,3 +24,8 @@
   name = "Tags"
   pageRef = "tags"
   weight = 10
+
+[[footer]]
+  name = "Privacy"
+  pageRef = "privacy-policy"
+  weight = 20
