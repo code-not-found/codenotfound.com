@@ -3,8 +3,8 @@ h1, h2, h3 { font-family: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; 
 /* The logo next to the site name in the header. */
 span.logo svg { display: block; width: 2.25rem; height: 2.25rem; }
 
-/* Cards show the reading time, not when the tutorial was updated. */
-article[class*="article-link--"] header + div > div:first-child > :not(:last-child) { display: none; }
+/* Cards show the reading time, not when the tutorial or topic was updated. */
+article[class*="article-link--"] header + div > div:first-child > :is(time, :not(:last-child)) { display: none; }
 
 /* An article fills the page: the theme keeps it narrow, to leave room for a table of contents.
    On a wide screen the text is a bit larger, so that the lines stay readable. */

@@ -10,6 +10,7 @@ capitalizeListTitles = false
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+  taxonomy = ["HTML"]  # the list of tags needs no feed; each tag has one
 
 [taxonomies]
   tag = "tags"

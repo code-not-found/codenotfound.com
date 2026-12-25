@@ -3,14 +3,13 @@
 Writes .cache/images.png: per image a card in light and dark mode, and below it the size at the top of a page.
 Needs Chrome or Edge. Usage: python tools/check_images.py <name> [<name> ...]    names without .svg
 """
-import html, re, shutil, subprocess, sys, tempfile
+import html, re, sys, tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from browser import ROOT, bands, browse
+
 IMAGES = ROOT / "assets" / "img" / "tutorials"
 SHEET = ROOT / ".cache" / "images.png"
-BROWSERS = ["chrome", "google-chrome", "chromium", "msedge", r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
 
 # The box around everything but the shadows, in the 1200 x 800 of the drawing.
 MEASURE = """<script>
@@ -35,9 +34,6 @@ for (const card of document.querySelectorAll("[data-name]")) {
 
 
 def main(names):
-    browser = next((found for b in BROWSERS if (found := shutil.which(b))), None) or sys.exit("Chrome or Edge not found")
-    css = (ROOT / "assets/css/custom.css").read_text(encoding="utf-8")
-    bands = "\n".join(re.findall(r"^(?::root|\.dark) \{ --band.*$", css, re.M)) or sys.exit("custom.css: no --band")
     missing = [name for name in names if not (IMAGES / f"{name}.svg").exists()]
     if missing:
         sys.exit(f"No such image, run card_images.py first: {', '.join(missing)}")
@@ -47,7 +43,7 @@ def main(names):
         both = "".join(f'<div class="{mode} card">{svg}</div>' for mode in ("light", "dark"))
         small = "".join(f'<div class="{mode} top">{svg}</div>' for mode in ("light", "dark"))
         cards += f'<div class="row" data-name="{html.escape(name)}">{both}{small}</div>'
-    page = f"""<!DOCTYPE html><meta charset="utf-8"><style>{bands}
+    page = f"""<!DOCTYPE html><meta charset="utf-8"><style>{bands()}
 body {{ margin: 0; background: #888; }} .row {{ display: flex; gap: 10px; padding: 5px; height: 240px; }} svg {{ display: block; width: 100%; height: auto; }}
 .card, .top {{ width: 360px; height: 240px; background: var(--glow), linear-gradient(to bottom right, var(--band)); }}
 .top {{ height: 120px; width: 180px; }}</style>{cards}{MEASURE}"""
@@ -55,9 +51,9 @@ body {{ margin: 0; background: #888; }} .row {{ display: flex; gap: 10px; paddin
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         file = Path(tmp) / "sheet.html"
         file.write_text(page, encoding="utf-8")
-        run = [browser, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp}/profile", f"--window-size=1130,{250 * len(names) + 100}"]
-        subprocess.run([*run, f"--screenshot={SHEET}", file.as_uri()], check=True, capture_output=True)
-        dom = subprocess.run([*run, "--dump-dom", file.as_uri()], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+        size = (1130, 250 * len(names) + 100)
+        browse(f"{tmp}/profile", *size, f"--screenshot={SHEET}", file.as_uri())
+        dom = browse(f"{tmp}/profile", *size, "--dump-dom", file.as_uri())
     for name, x, y, *margins in re.findall(r'title="RESULT (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)"', dom):
         print(f"{name}: move {float(x):+.0f}, {float(y):+.0f} to centre it; margins left {margins[0]}, right {margins[1]}, top {margins[2]}, bottom {margins[3]}")
     print(f"Look at {SHEET}")

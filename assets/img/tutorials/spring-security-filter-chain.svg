@@ -12,6 +12,6 @@
 <g transform="translate(700 0)"><path d="M16 184 L112 144 V664 L32 704 Z" fill="#120D24" opacity=".4"/><path d="M0 170 L80 130 V650 L0 690 Z" fill="url(#slab)"/><path d="M80 130 L98 138 V658 L80 650 Z" fill="#17122B"/></g>
 <g transform="translate(845 0)"><path d="M16 184 L112 144 V664 L32 704 Z" fill="#120D24" opacity=".4"/><path d="M0 170 L80 130 V650 L0 690 Z" fill="#FF7D8F"/><path d="M80 130 L98 138 V658 L80 650 Z" fill="#C2183C"/></g>
 <g transform="translate(990 0)"><path d="M16 184 L112 144 V664 L32 704 Z" fill="#120D24" opacity=".4"/><path d="M0 170 L80 130 V650 L0 690 Z" fill="url(#slab)"/><path d="M80 130 L98 138 V658 L80 650 Z" fill="#17122B"/></g>
-<path d="M0 410 H870" stroke="#A48FFF" stroke-width="40" opacity=".3"/><path d="M0 410 H870" stroke="#fff" stroke-width="12"/>
+<path d="M-400 410 H870" stroke="#A48FFF" stroke-width="40" opacity=".3"/><path d="M-400 410 H870" stroke="#fff" stroke-width="12"/>
 <circle cx="865" cy="410" r="74" fill="#fff"/><path d="M838 383 L892 437 M892 383 L838 437" stroke="#C2183C" stroke-width="18"/>
 </svg>

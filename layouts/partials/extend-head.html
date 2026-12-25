@@ -1,5 +1,5 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <style>
-  @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("{{ (resources.Get "fonts/ChakraPetch-SemiBold.ttf").RelPermalink }}") format("truetype"); }
-  @font-face { font-family: "Chakra Petch"; font-weight: 700 900; font-display: swap; src: url("{{ (resources.Get "fonts/ChakraPetch-Bold.ttf").RelPermalink }}") format("truetype"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("{{ (resources.Get "fonts/ChakraPetch-SemiBold.ttf" | fingerprint).RelPermalink }}") format("truetype"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 700 900; font-display: swap; src: url("{{ (resources.Get "fonts/ChakraPetch-Bold.ttf" | fingerprint).RelPermalink }}") format("truetype"); }
 </style>
