@@ -100,7 +100,7 @@ def convert(body, readme, repo, name, modules, out):
         if i % 2 == 0:
             parts[i] = re.sub(r"(!?)\[((?:[^][]|\[[^]]*\])*)\]\(([^)\s]+)\)", link, part)
         elif part.startswith("```mermaid"):
-            parts[i] = "{{< mermaid >}}" + part[len("```mermaid"):].rstrip("`\n ") + "\n{{< /mermaid >}}"
+            parts[i] = "{{< diagram >}}" + part[len("```mermaid"):].rstrip("`\n ") + "\n{{< /diagram >}}"
     return "".join(parts)
 
 

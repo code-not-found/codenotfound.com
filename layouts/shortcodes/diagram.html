@@ -1,0 +1,18 @@
+{{- /* A Mermaid diagram, as the theme's own "mermaid" shortcode shows it. That one loads its script of 940 KB with the
+       page; with another name, the theme leaves the script out, and js/diagram.js loads it when a diagram comes near
+       the screen. The script, its colors and the light/dark switch are still the theme's. */ -}}
+{{- /* Escaped, or the diagram loses its line breaks (<br>) when the reader switches between light and dark. */ -}}
+<pre class="not-prose diagram">{{ .Inner | htmlEscape | safeHTML }}</pre>
+{{- if not (.Page.Store.Get "diagram") }}
+  {{- .Page.Store.Set "diagram" true }}
+  {{- $lib := resources.Get "lib/mermaid/mermaid.min.js" }}
+  {{- $colors := resources.Get "js/mermaid.js" }}
+  {{- $switch := resources.Get "js/appearance.js" }}
+  {{- if not (and $lib $colors $switch (in $switch.Content "updateMermaidTheme =")) }}
+    {{- errorf "layouts/shortcodes/diagram.html: Blowfish now loads Mermaid in another way. Compare with its layouts/partials/vendor.html and assets/js/appearance.js." }}
+  {{- else }}
+    {{- $mermaid := slice $lib ($colors | minify) | resources.Concat "js/mermaid.bundle.js" | fingerprint "sha512" }}
+    {{- $loader := resources.Get "js/diagram.js" | minify | fingerprint "sha512" }}
+<script defer src="{{ $loader.RelPermalink }}" integrity="{{ $loader.Data.Integrity }}" data-mermaid="{{ $mermaid.RelPermalink }}" data-mermaid-integrity="{{ $mermaid.Data.Integrity }}"></script>
+  {{- end }}
+{{- end -}}
