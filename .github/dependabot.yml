@@ -1,0 +1,7 @@
+# Only GitHub Actions. The theme and Hugo are updated by hand: see "Update Blowfish" in the README.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

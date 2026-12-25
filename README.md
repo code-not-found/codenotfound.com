@@ -72,6 +72,10 @@ It also lets browsers keep the CSS, scripts and fonts for a year. That's only sa
 
 ## Update Blowfish
 
+Dependabot only updates the GitHub Actions. After merging one of its pull requests, start the Daily build workflow by hand, as the pull request doesn't test it.
+
+The theme and Hugo are updated by hand, together, every few months: `layouts/` and `custom.css` override parts of the theme, so an update can build fine and still look wrong.
+
 ```shell
 git -C themes/blowfish fetch --depth 1 origin tag <version>
 git -C themes/blowfish checkout <version>
