@@ -11,7 +11,7 @@ title = "CodeNotFound"
   copyright = "© { year } CodeNotFound"
 
 [params.author]
-  name = "CodeNotFound"
+  name = "William Maertens"
   image = "img/icon.svg"
   links = [
     { github = "https://github.com/code-not-found" },
