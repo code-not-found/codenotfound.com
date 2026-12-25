@@ -135,13 +135,13 @@ ARTICLES = {
     "spring-kafka-spring-integration-helloworld": at(170, 400, record()) + at(320, 400, pipe(560), s=1) + at(600, 400, gear(), s=1.1) + at(1030, 400, record(PINK)),
 
     # Spring WS: SOAP over the web
-    "spring-ws-hello-world": at(480, 440, globe(), s=1.35) + at(850, 240, bubble(at(0, 0, smile()), fill=PINK), s=1.05),
+    "spring-ws-hello-world": at(480, 440, globe(), s=1.35) + at(850, 240, bubble(smile(VIOLET, PINK), fill=PAPER), s=1.05),
     "spring-ws-wsdl-url-redirect": at(520, 210, address(780, bar(-330, 0, 330, SOFT, 26), at(210, 0, path(box(-125, -38, 250, 76, 38), PINK), at(-3, -1, line("M-18 -12 A19 19 0 1 1 6 8 V16", "#fff", 11), disc(6, 28, 7), s=.8))), s=1.15)
         + line("M761 290 V400 Q761 520 660 520", "#fff", 20) + path("M610 520 L668 484 V556 Z", "#fff") + at(440, 520, page(300, 350, at(0, 20, tag(.75, VIOLET)))),
     "spring-ws-soapaction-header": wire((400, 400), (620, 400), color=SOFT) + wire((620, 400), (620, 180), (775, 180), color=SOFT) + wire((620, 400), (620, 620), (775, 620), color=SOFT) + arrow(400, 400, 772, 400, width=22)
         + at(270, 400, envelope(360), at(110, -95, shape("M-90 -42 H70 L110 0 L70 42 H-90 Z", PINK), disc(66, 0, 12, INK))) + "".join(at(930, y, shape(box(-140, -75, 280, 150, 22), f), braces(.32, c)) for y, f, c in ((180, SLAB, SOFT), (400, PINK, INK), (620, SLAB, SOFT))),
-    "spring-ws-soap-header": "".join(at(600, y, shape("M0 -150 L380 0 L0 150 L-380 0 Z", f)) for y, f in ((560, SLAB), (410, GRADIENT), (240, PINK)))
-        + at(600, 240, path("M-190 -6 L-40 -65 L-6 -52 L-156 7 Z", "#fff"), path("M-110 26 L110 -61 L144 -48 L-76 39 Z", "#fff")),
+    "spring-ws-soap-header": "".join(at(600, y, shape("M0 -150 L380 0 L0 150 L-380 0 Z", f)) for y, f in ((560, SLAB), (410, GRADIENT), (240, PAPER)))
+        + at(600, 240, path("M-190 -6 L-40 -65 L-6 -52 L-156 7 Z", SOFT), path("M-110 26 L110 -61 L144 -48 L-76 39 Z", PINK)),
     "spring-ws-unit-test": at(430, 430, globe(), s=1.2) + at(800, 400, page(360, 480, "".join(at(-105, -100 + i * 110, path(box(-32, -32, 64, 64, 12), PINK), line("M-16 0 L-4 13 L18 -13", "#fff", 11)) + bar(-45, -100 + i * 110, 160 - i * 25, SOFT, 20) for i in range(3)))),
     "spring-ws-log-http-headers": at(550, 380, console(780, 500, "".join(bar(-330, -120 + i * 72, a, PINK, 22) + bar(-310 + a, -120 + i * 72, b, "#fff", 22) for i, (a, b) in enumerate(((120, 300), (180, 200), (90, 280), (150, 260), (210, 160)))))) + at(840, 480, glass(), s=1.15),
     "spring-ws-client-timeout": at(230, 400, window(300, 250, at(0, 35, braces(.45, VIOLET)))) + wire((400, 400), (580, 400), more='stroke-dasharray="34 20"') + at(860, 400, clock(PINK), path("M0 0 L0 -165 A165 165 0 0 1 143 82 Z", PINK, 'opacity=".28"'), s=1.3) + at(600, 400, no(66)),
@@ -159,7 +159,7 @@ ARTICLES = {
     "spring-jms-jmstemplate": at(400, 250, envelope(400), at(150, -110, disc(0, 0, 62, PINK), line("M-22 -30 L-30 30 M22 -30 L14 30 M-40 -14 H38 M-44 14 H34", "#fff", 11))) + at(800, 550, envelope(400, PAPER, VIOLET), at(150, -110, disc(0, 0, 62, PINK), line("M-22 -30 L-30 30 M22 -30 L14 30 M-40 -14 H38 M-44 14 H34", "#fff", 11)))
         + line("M660 220 H810 Q870 220 870 280 V310", "#fff", 18) + path("M870 350 L836 296 H904 Z", "#fff") + line("M540 580 H390 Q330 580 330 520 V490", "#fff", 18) + path("M330 450 L296 504 H364 Z", "#fff"),
     "spring-jms-listener": at(600, 460, envelope(440)) + line("M290 440 V390 A310 290 0 0 1 910 390 V440", "#fff", 40) + at(290, 490, shape(box(-60, -120, 120, 240, 50), PINK)) + at(910, 490, shape(box(-60, -120, 120, 240, 50), PINK)),
-    "spring-jms-annotations": at(520, 380, line("M105 -95 V50 A62 62 0 0 0 229 50 V0 A229 229 0 1 0 130 188", "#fff", 48), '<circle r="105" fill="none" stroke="#fff" stroke-width="48"/>', s=1.2) + at(880, 560, envelope(360, PINK)),
+    "spring-jms-annotations": at(520, 380, line("M105 -95 V50 A62 62 0 0 0 229 50 V0 A229 229 0 1 0 130 188", "#fff", 48), '<circle r="105" fill="none" stroke="#fff" stroke-width="48"/>', s=1.2) + at(880, 560, envelope(360), at(165, -105, coin(46, PINK))),
     "spring-jms-message-converter": at(260, 400, cube(), s=1.25) + arrow(452, 355, 630, 355) + arrow(630, 445, 452, 445, SOFT) + at(880, 400, envelope(440, GRADIENT, SOFT), at(0, 40, shape(box(-130, -85, 260, 170, 18), PAPER), braces(.4, VIOLET))),
     "spring-jms-message-selector": "".join(at(160, y, envelope(190), at(70, -48, m)) for y, m in ((170, disc(0, 0, 34, PINK)), (400, path(box(-30, -30, 60, 60, 8), PALE)), (630, triangle(38, INK) + triangle(28, "#fff"))))
         + arrow(295, 170, 745, 170) + arrow(295, 400, 745, 400) + wire((295, 630), (560, 630), more='stroke-dasharray="30 18"') + at(600, 400, shape(box(-60, -320, 120, 640, 24), SLAB), disc(0, -230, 38, PINK), path(box(-34, -34, 68, 68, 8), PALE)) + at(600, 630, no(62))
@@ -182,9 +182,9 @@ ARTICLES = {
     "spring-batch-task": at(370, 400, gear(disc(0, 0, 84, INK), path("M-28 -48 L52 0 L-28 48 Z", PINK), hole=False), s=1.5) + at(880, 400, database(), s=1.5) + "".join(at(880, 330 + i * 125, bar(-105, 0, 120, "#fff", 24), at(80, 0, ok(36))) for i in range(3)),
 
     # JMS: messages
-    "jms-activemq-helloworld": at(400, 300, bubble(smile()), s=1.25) + at(820, 510, bubble(at(0, 0, smile()), fill=PINK, flip=-1), s=1.1),
+    "jms-activemq-helloworld": at(400, 300, bubble(smile()), s=1.25) + at(820, 510, bubble(smile(VIOLET, PINK), fill=PAPER, flip=-1), s=1.1),
     "jms-activemq-point-to-point": at(90, 400, shape(box(0, -130, 640, 260, 34), SLAB), "".join(at(115 + i * 205, 0, envelope(170)) for i in range(3))) + arrow(755, 350, 874, 282, width=20) + at(1000, 210, disc(0, 0, 120, PINK), at(0, -4, person(), s=.85)) + at(1000, 590, disc(0, 0, 120, SLAB), at(0, -4, person(SOFT), s=.85)) + wire((755, 450), (882, 523), color=SOFT, more='stroke-dasharray="26 18"'),
-    "jms-activemq-publish-subscribe": at(270, 400, envelope(380, PINK)) + "".join(arrow(490, 400 + d * .3, 688, 400 + d * .92) for d in (-235, 0, 235)) + "".join(at(800, 400 + d, envelope(170)) + at(1010, 400 + d, disc(0, 0, 95, VIOLET), at(0, -2, person(), s=.68)) for d in (-245, 0, 245)),
+    "jms-activemq-publish-subscribe": at(270, 400, envelope(380), disc(0, 38, 42, PINK)) + "".join(arrow(490, 400 + d * .3, 688, 400 + d * .92) for d in (-235, 0, 235)) + "".join(at(800, 400 + d, envelope(170)) + at(1010, 400 + d, disc(0, 0, 95, VIOLET), at(0, -2, person(), s=.68)) for d in (-245, 0, 245)),
     "jms-activemq-message-types": "".join(at(x, y, bubble(inside, fill=f), s=1.0) for x, y, f, inside in (
         (330, 230, GRADIENT, at(0, -8, cube(), s=.62)), (880, 235, PAPER, "".join(bar(-130, -65 + i * 52, 80, VIOLET, 24) + bar(-25, -65 + i * 52, 150, SOFT, 24) for i in range(3))), (520, 580, DEEP, at(0, -10, braces(.52))))),
     "jms-activemq-priority": at(100, 500, shape(box(0, -120, 820, 240, 34), SLAB), "".join(at(120 + i * 195, 0, envelope(165)) for i in range(4))) + line("M230 330 Q230 200 420 200 H830", SOFT, 14, 'stroke-dasharray="32 20"') + at(890, 210, envelope(300, PINK, INK), at(125, -90, disc(0, 0, 56), line("M-26 6 L0 -20 L26 6 M-26 32 L0 6 L26 32", RED, 13))) + arrow(950, 500, 1140, 500, width=22),
@@ -240,7 +240,7 @@ ARTICLES = {
     "maven": at(440, 360, gear(fill=PALE), s=1.6) + at(770, 500, package(), s=1.35),
     "message-broker": at(215, 400, envelope(250, PINK)) + arrow(360, 400, 430, 400) + at(600, 400, server(4, 300)) + arrow(770, 400, 840, 400) + at(985, 400, envelope(250)),
     "apache-cxf-feature-vs-interceptor": wire((90, 240), (1110, 240), color=SOFT) + "".join(at(x, 240, shape(box(-70, -70, 140, 140, 20))) for x in (270, 490, 710, 930)) + wire((90, 570), (1110, 570), color=SOFT)
-        + at(600, 570, shape(box(-420, -120, 840, 240, 36), PINK)) + "".join(at(x, 570, path(box(-70, -70, 140, 140, 20), PAPER)) for x in (300, 500, 700, 900)),
+        + at(600, 570, path(box(-380, -165, 170, 100, 24), PINK), shape(box(-420, -120, 840, 240, 36))) + "".join(at(x, 570, path(box(-70, -70, 140, 140, 20), PAPER)) for x in (300, 500, 700, 900)),
     "json-api": line("M430 400 H640 M640 400 C730 400 700 230 800 230 M640 400 C730 400 700 570 800 570", PINK, 26)
         + at(320, 400, page(360, 480, at(0, -60, braces(.55, VIOLET)), rows(-120, 90, [240, 180], 60, h=24))) + "".join(at(920, y, page(240, 270, rows(-75, -10, [150, 100], 52, h=22))) for y in (230, 570)),
     "unit-testing": at(600, 400, gear(hole=False), s=1.9) + at(600, 400, shape("M-250 -120 C-160 -165 -60 -140 0 -105 C60 -140 160 -165 250 -120 C265 20 200 150 105 150 C50 150 35 85 0 85 C-35 85 -50 150 -105 150 C-200 150 -265 20 -250 -120 Z", PAPER),
@@ -300,7 +300,7 @@ CENTRE = {
     "spring-graphql": (10, 2, 1),
     "spring-graphql-hello-world": (-20, 0, 1),
     "spring-jms-activemq-hello-world": (60, 16, 1),
-    "spring-jms-annotations": (-38, 21, 1),
+    "spring-jms-annotations": (-54, 21, 1),
     "spring-jms-artemis-hello-world": (-40, 0, 1),
     "spring-jms-integration-gateway": (0, 5, 1),
     "json-api": (10, 0, 1),

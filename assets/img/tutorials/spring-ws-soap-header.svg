@@ -7,7 +7,7 @@
 </defs>
 <g transform="translate(600 560) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="url(#slab)" /></g>
 <g transform="translate(600 410) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="url(#v)" /></g>
-<g transform="translate(600 240) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#FF7D8F" /></g>
-<g transform="translate(600 240) rotate(0) scale(1)"><path d="M-190 -6 L-40 -65 L-6 -52 L-156 7 Z" fill="#fff" /><path d="M-110 26 L110 -61 L144 -48 L-76 39 Z" fill="#fff" /></g>
+<g transform="translate(600 240) rotate(0) scale(1)"><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M0 -150 L380 0 L0 150 L-380 0 Z" fill="#F5F3FF" /></g>
+<g transform="translate(600 240) rotate(0) scale(1)"><path d="M-190 -6 L-40 -65 L-6 -52 L-156 7 Z" fill="#A48FFF" /><path d="M-110 26 L110 -61 L144 -48 L-76 39 Z" fill="#FF7D8F" /></g>
 
 </svg>
