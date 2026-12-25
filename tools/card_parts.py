@@ -164,8 +164,8 @@ def bubble(*inside, fill=GRADIENT, flip=1):
     return shape(f"M-160 -120 H160 A30 30 0 0 1 190 -90 V70 A30 30 0 0 1 160 100 H{-20 * flip} L{-100 * flip} 175 V100 H-160 A30 30 0 0 1 -190 70 V-90 A30 30 0 0 1 -160 -120 Z", fill) + "".join(inside)
 
 
-def smile(color="#fff"):
-    return disc(-55, -45, 17, color) + disc(55, -45, 17, color) + line("M-75 10 Q0 80 75 10", color, 20, 'stroke-linecap="round"')
+def smile(color="#fff", mouth=None):
+    return disc(-55, -45, 17, color) + disc(55, -45, 17, color) + line("M-75 10 Q0 80 75 10", mouth or color, 20, 'stroke-linecap="round"')
 
 
 def person(fill="#fff"):

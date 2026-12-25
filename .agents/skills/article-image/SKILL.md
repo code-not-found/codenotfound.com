@@ -25,7 +25,7 @@ ls content/blog/generated | while read name; do [ -f "assets/img/tutorials/$name
 
 - **One idea, shown with things.** An envelope is a message, a cylinder a database, a padlock HTTPS. It should be clear without the title.
 - **Different from its neighbours.** The cards of one topic stand next to each other: look at them first.
-- **One pink accent** (`PINK`), on the part the article is about. Everything else is violet, white or `INK`. `RED` is only for a failure mark.
+- **One pink accent** (`PINK`), on the part the article is about. Keep it small: a detail such as a ribbon, a tip or one record, never the largest object or a whole shape in the front. If the main object is what the article is about, make it white or violet, and put the pink on a detail of it. Everything else is violet, white or `INK`. `RED` is only for a failure mark.
 - **Flat, with the hard shadow** that `shape()` and `coin()` add. No outlines, no 3D, no photos.
 - **No words.** Text is a `bar()`; a single letter or sign is fine.
 - **Small and calm.** Two to four objects, at least 80 from the edges of the 1200 x 800 canvas. Only a line or object that comes from outside may run off the edge.
@@ -56,7 +56,7 @@ ls content/blog/generated | while read name; do [ -f "assets/img/tutorials/$name
 | Only the intended images changed | `git status assets/img/tutorials` |
 | The file has the exact name of the article | the `ls` line under [Inputs](#inputs) no longer prints it |
 | Centred within 4, and at least 80 from the edges | `python tools/check_images.py <name>` |
-| One pink accent, no words, clear at the small size, on both backgrounds | `.cache/images.png` |
+| One small pink accent, about as much pink as its neighbours, no words, clear at the small size, on both backgrounds | `.cache/images.png` |
 | It differs from the other cards of its topic | the topic's tag page, such as `/tags/spring-kafka/` |
 
 ## Improve this skill
