@@ -1,6 +1,6 @@
 {{/* The comments, and then the theme's related articles. The theme puts comments at the very end instead. */}}
 {{ if .Params.comments }}
-  <div class="not-prose my-12">{{ partial "comments.html" . }}</div>
+  <div class="not-prose my-10">{{ partial "comments.html" . }}</div>
 {{ end }}
 {{ if .Params.showRelatedContent | default (site.Params.article.showRelatedContent | default false) }}
   {{ with site.RegularPages.Related . | first site.Params.article.relatedContentLimit }}
