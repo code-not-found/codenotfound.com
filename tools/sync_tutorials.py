@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "content" / "topics"
 ARTICLES = ROOT / "content" / "blog" / "generated"
 ASK = re.compile(r"\[open an issue or start a discussion[^]]*\]\([^)]*\)")  # on the site, readers can comment instead
+ALSO = re.compile(r"^_.* also on \[codenotfound\.com\]\([^)]*\)\._\n+", re.M)  # the READMEs link to the site
 FENCE = re.compile(r"(^```.*?^```[ \t]*$)", re.S | re.M)
 
 
@@ -53,7 +54,7 @@ def split_title(text, path):
     match = re.match(r"# (.+)\n", text)
     if not match:
         sys.exit(f"{path}: the first line must be a '# title'")
-    return match[1].strip(), text[match.end():].strip() + "\n"
+    return match[1].strip(), ALSO.sub("", text[match.end():], count=1).strip() + "\n"
 
 
 def plain(text):
