@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A48FFF"/><stop offset="1" stop-color="#5B36E8"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3A94"/><stop offset="1" stop-color="#271C57"/></linearGradient>
+<clipPath id="right"><rect x="600" width="600" height="800"/></clipPath>
+<clipPath id="ball"><circle r="200"/></clipPath>
+</defs>
+<g transform="translate(600 400) rotate(0) scale(1.9)"><path d="M-23 -120 L-20 -155 L20 -155 L23 -120 L52 -110 L75 -137 L107 -114 L89 -84 L107 -59 L141 -66 L153 -29 L121 -15 L121 15 L153 29 L141 66 L107 59 L89 84 L107 114 L75 137 L52 110 L23 120 L20 155 L-20 155 L-23 120 L-52 110 L-75 137 L-107 114 L-89 84 L-107 59 L-141 66 L-153 29 L-121 15 L-121 -15 L-153 -29 L-141 -66 L-107 -59 L-89 -84 L-107 -114 L-75 -137 L-52 -110 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-23 -120 L-20 -155 L20 -155 L23 -120 L52 -110 L75 -137 L107 -114 L89 -84 L107 -59 L141 -66 L153 -29 L121 -15 L121 15 L153 29 L141 66 L107 59 L89 84 L107 114 L75 137 L52 110 L23 120 L20 155 L-20 155 L-23 120 L-52 110 L-75 137 L-107 114 L-89 84 L-107 59 L-141 66 L-153 29 L-121 15 L-121 -15 L-153 -29 L-141 -66 L-107 -59 L-89 -84 L-107 -114 L-75 -137 L-52 -110 Z" fill="url(#v)" /></g>
+<g transform="translate(600 400) rotate(-6) scale(1)"><path d="M-250 -120 C-160 -165 -60 -140 0 -105 C60 -140 160 -165 250 -120 C265 20 200 150 105 150 C50 150 35 85 0 85 C-35 85 -50 150 -105 150 C-200 150 -265 20 -250 -120 Z" fill="#120D24" transform="translate(14 14)" opacity=".45"/><path d="M-250 -120 C-160 -165 -60 -140 0 -105 C60 -140 160 -165 250 -120 C265 20 200 150 105 150 C50 150 35 85 0 85 C-35 85 -50 150 -105 150 C-200 150 -265 20 -250 -120 Z" fill="#F5F3FF" /><g transform="translate(-120 -10) rotate(8) scale(1)"><path d="M-65 5 C-40 -45 40 -45 65 5 C35 40 -35 40 -65 5 Z" fill="#17122B" /></g>
+<g transform="translate(120 -10) rotate(-8) scale(1)"><path d="M-65 5 C-40 -45 40 -45 65 5 C35 40 -35 40 -65 5 Z" fill="#17122B" /></g>
+<path d="M0 -92 L42 -32 L0 28 L-42 -32 Z" fill="#FF7D8F" /></g>
+
+</svg>
