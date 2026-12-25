@@ -10,7 +10,7 @@ showPagination: false
 showRelatedContent: false
 ---
 
-I'm a software engineer who loves building things for the web and teaching others how they work.
+I'm William Maertens, a software engineer who loves building things for the web and teaching others how they work.
 
 I like to tinker with code, most of all with the [Spring Framework](https://spring.io/), and this is where I write about it. These days I'm especially interested in software architecture, application integration and security.
 

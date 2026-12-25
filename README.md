@@ -43,7 +43,7 @@ A new tutorial repo also needs a line in `REPOS`, and an image of its own. A new
 | Comments on the blog articles only, before the related articles | `comments` in `content/blog/_index.md`, `layouts/partials/related.html` |
 | On the site, an article ends with "leave a comment below"; its README keeps the link to GitHub issues | `ASK` in `tools/sync_tutorials.py` |
 | A README says "This tutorial is also on codenotfound.com", with a link; the site leaves that line out | `ALSO` in `tools/sync_tutorials.py` |
-| Signed CodeNotFound, without a personal name | `languages.en.toml`, `content/about/index.md` |
+| The site is called CodeNotFound, and William Maertens is the author of the articles | `languages.en.toml`, `content/about/index.md` |
 
 `custom.css` is in `assets/css/`, and the `.toml` files are in `config/_default/`. Check a change in light and dark mode, and on a phone-size screen (390 px wide).
 
