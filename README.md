@@ -37,6 +37,7 @@ A new tutorial repo also needs a line in `REPOS`, and an image of its own.
 | Images: one per topic and article, with one small pink accent (`#FF7D8F`). The background isn't in the drawing, as it's soft violet in light mode and deep violet in dark mode | `tools/card_images.py`, `--band` in `custom.css` |
 | The image stands above the title, on a low band, so that the first lines of text show without scrolling | `layouts/partials/hero/background.html`, `custom.css` |
 | A shared link shows the drawing on its dark background, as a JPEG: social networks don't accept SVG. Readers never load it | `tools/social_images.py`, `layouts/_partials/_funcs/get-page-images.html` |
+| Diagrams load the theme's Mermaid script (940 KB) only when one comes near the screen | `layouts/shortcodes/diagram.html`, `assets/js/diagram.js` |
 | Articles take the full width, without a menu on the right | `custom.css`, `showTableOfContents` in `params.toml` |
 | Comments on the blog articles only, before the related articles | `comments` in `content/blog/_index.md`, `layouts/partials/related.html` |
 | On the site, an article ends with "leave a comment below"; its README keeps the link to GitHub issues | `ASK` in `tools/sync_tutorials.py` |
@@ -72,9 +73,13 @@ It also lets browsers keep the CSS, scripts and fonts for a year. That's only sa
 
 ## Update Blowfish
 
+Dependabot only updates the GitHub Actions. After merging one of its pull requests, start the Daily build workflow by hand, as the pull request doesn't test it.
+
+The theme and Hugo are updated by hand, together, every few months: `layouts/` and `custom.css` override parts of the theme, so an update can build fine and still look wrong.
+
 ```shell
 git -C themes/blowfish fetch --depth 1 origin tag <version>
 git -C themes/blowfish checkout <version>
 ```
 
-Check that its `config.toml` supports the Hugo version in `.hugo-version`, preview, and commit. After a Hugo update, check that an article still has its own `og:image`: that comes from a partial that replaces one of Hugo's.
+Check that its `config.toml` supports the Hugo version in `.hugo-version`, preview, and commit. In the preview, open an article with a diagram, and switch between light and dark mode. After a Hugo update, check that an article still has its own `og:image`: that comes from a partial that replaces one of Hugo's.
