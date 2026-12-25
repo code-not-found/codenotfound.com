@@ -1,0 +1,26 @@
+{{/* What search engines and shared links say about each tag page. A tag without a line here gets the description of the site. */}}
+{{ $tags := dict
+  "Apache CXF" "SOAP web services in Java with Apache CXF: contract first, logging, headers, HTTPS, authentication and signatures."
+  "Blogger" "Set up a blog on Blogger to show code with syntax highlighting."
+  "Git" "Get your code on GitHub from Windows with Git Gui."
+  "gRPC" "Build a gRPC service and client in Java, with tested code."
+  "Java" "All Java articles: tested examples for Spring, web services, messaging and JSF, and guides to install a JDK and Maven."
+  "JAXB" "Turn XML into Java objects and back with JAXB, also for a class without @XmlRootElement."
+  "JDK" "Download and install a Java Development Kit on Windows, from JDK 5 to JDK 10."
+  "JMS" "Java messaging with JMS: queues, topics, priorities and message types, and the tools to go with it."
+  "JSON API" "Build a REST API that follows the JSON:API standard, with Spring Boot, Crnk and Katharsis."
+  "Maven" "Install Apache Maven on Windows, and choose where it keeps its local repository."
+  "Message Brokers" "Download, install and start a message broker, such as Apache Kafka, ActiveMQ or RabbitMQ."
+  "PrimeFaces" "Web pages in Java with JSF and PrimeFaces: data tables, themes, login, and running on different servers."
+  "Spring" "All Spring articles: Security, Kafka, web services, JMS, Batch and GraphQL, each with tested code."
+  "Spring Batch" "Batch jobs with Spring Batch: read, process and write data, run tasklets and schedule jobs."
+  "Spring GraphQL" "Build and test a GraphQL API with Spring for GraphQL and Spring Boot."
+  "Spring JMS" "Send and receive JMS messages with Spring: JmsTemplate, listeners, converters, selectors and topics."
+  "Spring Kafka" "Send and receive Kafka messages with Spring Kafka: JSON, Avro, batches and tests with an embedded broker."
+  "Spring Security" "Secure a Spring Boot application with Spring Security: login, basic authentication and the filter chain."
+  "Spring WS" "SOAP web services with Spring WS: headers, HTTPS, authentication, signatures, encryption and tests."
+  "Unit Testing" "Unit test Java code that depends on FacesContext, with Mockito, EasyMock and PowerMock."
+}}
+{{ range $tag, $description := $tags }}
+  {{ $.AddPage (dict "kind" "term" "path" (urlize $tag) "title" $tag "description" $description) }}
+{{ end }}
