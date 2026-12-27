@@ -464,6 +464,14 @@
 /spring-ws/ /topics/spring-ws/ 301
 /spring-ws /topics/spring-ws/ 301
 
+# Addresses that Google Search Console reported as not found (December 2026)
+/2016/09/spring-kafka-consumer-producer-example.html /blog/spring-kafka-hello-world/ 301
+/2016/09/spring-kafka-consumer-producer-example /blog/spring-kafka-hello-world/ 301
+/graphql-spring-boot-example.html /blog/spring-graphql-hello-world/ 301
+/graphql-spring-boot-example /blog/spring-graphql-hello-world/ 301
+/spring-ws-soap-web-service-consumer-provider-wsdl /blog/spring-ws-hello-world/ 301
+/feed.xml /blog/index.xml 301
+
 # Tag pages
 /tags/amqp/ /tags/message-brokers/ 301
 /tags/amqp /tags/message-brokers/ 301
@@ -498,6 +506,25 @@
 /tags/tutorials/ /topics/ 301
 /tags/tutorials /topics/ 301
 
+# Feeds of tags that were renamed
+/tags/index.xml /blog/index.xml 301
+/tags/amqp/index.xml /tags/message-brokers/index.xml 301
+/tags/apache-activemq/index.xml /tags/jms/index.xml 301
+/tags/rabbitmq/index.xml /tags/message-brokers/index.xml 301
+/tags/apache-kafka/index.xml /tags/spring-kafka/index.xml 301
+/tags/crnk/index.xml /tags/json-api/index.xml 301
+/tags/katharsis/index.xml /tags/json-api/index.xml 301
+/tags/easymock/index.xml /tags/unit-testing/index.xml 301
+/tags/mockito/index.xml /tags/unit-testing/index.xml 301
+/tags/junit/index.xml /tags/unit-testing/index.xml 301
+/tags/graphql/index.xml /tags/spring-graphql/index.xml 301
+/tags/hermesjms/index.xml /tags/jms/index.xml 301
+/tags/jax-ws/index.xml /tags/apache-cxf/index.xml 301
+/tags/jsf/index.xml /tags/primefaces/index.xml 301
+/tags/spring-boot/index.xml /tags/spring/index.xml 301
+/tags/posts/index.xml /blog/index.xml 301
+/tags/tutorials/index.xml /blog/index.xml 301
+
 # Other pages
 /tutorials/ /topics/ 301
 /tutorials /topics/ 301
@@ -513,3 +540,19 @@
 # Old list pages. Lines with a * go last: Cloudflare handles the others faster that way.
 /page/* /blog/ 301
 /tutorials/page/* /topics/ 301
+/tags/amqp/page/* /tags/message-brokers/ 301
+/tags/apache-activemq/page/* /tags/jms/ 301
+/tags/rabbitmq/page/* /tags/message-brokers/ 301
+/tags/apache-kafka/page/* /tags/spring-kafka/ 301
+/tags/crnk/page/* /tags/json-api/ 301
+/tags/katharsis/page/* /tags/json-api/ 301
+/tags/easymock/page/* /tags/unit-testing/ 301
+/tags/mockito/page/* /tags/unit-testing/ 301
+/tags/junit/page/* /tags/unit-testing/ 301
+/tags/graphql/page/* /tags/spring-graphql/ 301
+/tags/hermesjms/page/* /tags/jms/ 301
+/tags/jax-ws/page/* /tags/apache-cxf/ 301
+/tags/jsf/page/* /tags/primefaces/ 301
+/tags/spring-boot/page/* /tags/spring/ 301
+/tags/posts/page/* /blog/ 301
+/tags/tutorials/page/* /topics/ 301
