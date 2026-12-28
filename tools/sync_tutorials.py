@@ -22,6 +22,7 @@ REPOS = {  # in this order, with these tags; the first is the main tag
     "jaxb": ["JAXB", "Java"],
     "jsf-primefaces": ["PrimeFaces", "Java"],
     "grpc-java": ["gRPC", "Java"],
+    "service-mesh-istio": ["Istio"],
 }
 OWNER = "https://github.com/code-not-found"
 ROOT = Path(__file__).resolve().parent.parent
