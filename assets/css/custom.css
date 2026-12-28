@@ -51,6 +51,9 @@ div:has(> #main-content #hero-background) { position: static; }
 .article-content { overflow-wrap: break-word; }
 .article-content :is(td, th) { position: relative; }
 
+/* Until a diagram is drawn, the page holds its source, and a long line of that made the page wider than a phone. */
+.diagram:not([data-processed]) { overflow: hidden; }
+
 /* In light mode the page is a very light grey, with the cards and the code in white on top. */
 html:not(.dark) body { background-color: #f4f4f7; }
 html:not(.dark) #landing-hero-background > div { background-color: rgb(244 244 247 / .6); }
