@@ -64,6 +64,12 @@ REPOS = {
         "M600 150 A240 240 0 0 1 600 630 A240 240 0 0 1 600 150 Z M905 95 A85 85 0 0 1 905 265 A85 85 0 0 1 905 95 Z M260 185 A70 70 0 0 1 260 325 A70 70 0 0 1 260 185 Z M890 560 A70 70 0 0 1 890 700 A70 70 0 0 1 890 560 Z"
         " M722 247 L858 157 L888 203 L752 293 Z M273 229 L413 279 L395 331 L255 281 Z M752 510 L892 605 L862 651 L722 556 Z",
         disc(905, 180, 85, PINK), 390, .82),
+    "service-mesh-istio": (  # a mesh: every point is connected; not a sail or a wheel, as those are the logos of Istio and Kubernetes
+        "M600 150 A240 240 0 0 1 600 630 A240 240 0 0 1 600 150 Z"
+        + "".join(f" M{x} {y - 68} A68 68 0 0 1 {x} {y + 68} A68 68 0 0 1 {x} {y - 68} Z" for x in (260, 940) for y in (120, 660))
+        + " M260 98 H940 V142 H260 Z M260 638 H940 V682 H260 Z M238 120 H282 V660 H238 Z M918 120 H962 V660 H918 Z"
+        " M275 105 L455 248 L427 283 L247 140 Z M925 105 L953 140 L773 283 L745 248 Z M275 675 L247 640 L427 497 L455 532 Z M925 675 L745 532 L773 497 L953 640 Z",
+        disc(940, 120, 68, PINK), 390, .82),
 }
 
 LOGIN = """<rect x="224" y="134" width="800" height="560" rx="28" fill="#120D24" opacity=".45"/>
@@ -235,6 +241,14 @@ ARTICLES = {
     "spring-graphql-hello-world": at(340, 400, shape(box(-210, -270, 420, 540, 34)), "".join(path(box(-165, -215 + i * 112, 330, 84, 16), PINK if i == 1 else SLAB) + bar(-130, -173 + i * 112, w, "#fff" if i == 1 else SOFT, 22) for i, w in enumerate((150, 210, 110, 180))))
         + arrow(585, 339, 720, 339, width=22) + at(930, 304, window(360, 250, path(box(-140, -7, 280, 84, 16), PINK), bar(-105, 35, 210, "#fff", 22))),
 
+    # Istio: two applications, and the proxies between them
+    "istio-local-setup": at(600, 370, shape(box(-370, -270, 740, 500, 34), PAPER), path(box(-335, -235, 670, 430, 14), INK), wire((0, -110), (-190, 90), color=SOFT), wire((0, -110), (190, 90), color=SOFT), wire((-190, 90), (190, 90), color=SOFT),
+        *(at(x, y, shape(box(-95, -65, 190, 130, 20)), bar(-65, -22, 90, "#fff"), bar(-65, 18, 60, SOFT), disc(58, -22, 14, c)) for x, y, c in ((0, -120, PINK), (-190, 95, "#fff"), (190, 95, "#fff")))) + at(600, 640, shape("M-470 -40 H470 L440 20 A30 30 0 0 1 412 36 H-412 A30 30 0 0 1 -440 20 Z", PALE), bar(-90, -28, 180, SOFT, 24)),
+    "istio-sidecar-hello-world": "".join(at(x, 400, shape(box(-230, -200, 460, 400, 40), SLAB), at(-55 * k, 0, window(260, 260, at(0, 36, smile(VIOLET), s=.85))), at(150 * k, 0, shape(box(-45, -130, 90, 260, 20)), disc(0, -14, 22, PINK), path("M-10 -4 H10 L17 48 H-17 Z", PINK))) for x, k in ((270, 1), (930, -1)))
+        + arrow(478, 400, 722, 400, width=22),
+    "istio-ambient-hello-world": at(250, 590, pipe(700)) + "".join(line(f"M{x} 420 V535", SOFT, 40) for x in (250, 950)) + "".join(at(x, 290, window(300, 280, at(0, 36, smile(VIOLET), s=.95))) for x in (250, 950))
+        + at(600, 540, shape("M0 0 C-40 -90 -115 -135 -115 -210 A115 115 0 0 1 115 -210 C115 -135 40 -90 0 0 Z", PAPER), disc(0, -210, 46, PINK)),
+
     # Articles in content/blog/. Guides of one kind share an image: their featureimage names it
     "java-install": at(400, 390, window(540, 480, line("M0 -100 V40", PINK, 44) + path("M0 110 L-82 14 H82 Z", PINK), line("M-150 90 V165 H150 V90", VIOLET, 30))) + at(890, 470, mug(), s=1.15),
     "maven": at(440, 360, gear(fill=PALE), s=1.6) + at(770, 500, package(), s=1.35),
@@ -270,6 +284,9 @@ CENTRE = {
     "github-add-remote-git-gui-windows": (28, -11, 1),
     "grpc-java": (0, 10, 1),
     "grpc-java-hello-world": (0, -51, 0.93),
+    "istio-ambient-hello-world": (0, -9, 1),
+    "istio-local-setup": (0, 12, 1),
+    "istio-sidecar-hello-world": (0, 0, 0.9),
     "java-install": (-40, 30, 1),
     "jaxb": (-10, 10, 1),
     "jaxb-missing-rootelement": (0, 34, 1),
@@ -289,6 +306,7 @@ CENTRE = {
     "jsf-primefaces-themes": (0, 31, 1),
     "jsf-primefaces-welcome-page-redirect": (78, 0, 1),
     "jsf-primefaces-wildfly": (0, 10, 1),
+    "service-mesh-istio": (0, 10, 0.9),
     "spring-batch": (-25, -6, 1),
     "spring-batch-capitalize-names": (-12, 0, 1),
     "spring-batch-hello-world": (0, 0, 0.95),
