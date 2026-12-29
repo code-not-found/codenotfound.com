@@ -3,6 +3,10 @@ h1, h2, h3 { font-family: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; 
 /* The logo next to the site name in the header. */
 span.logo svg { display: block; width: 2.25rem; height: 2.25rem; }
 
+/* Who said the quote in the title of the home page. */
+.landing-rise cite { display: block; margin-bottom: 1.25rem; font-size: 1rem; line-height: 1.5; }
+.landing-rise cite a:hover { text-decoration: underline; }
+
 /* Cards show the reading time, not when the tutorial or topic was updated. */
 article[class*="article-link--"] header + div > div:first-child > :is(time, :not(:last-child)) { display: none; }
 

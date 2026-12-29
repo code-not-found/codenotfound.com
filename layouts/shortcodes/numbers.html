@@ -1,6 +1,6 @@
 {{/* The numbers on the home page, counted from the content. */}}
 {{ $numbers := slice
-  (dict "value" (len (where site.RegularPages "Section" "topics")) "label" "Topics" "text" "From Spring Security and Kafka to SOAP and gRPC, each with its own repo." "url" "/topics/")
+  (dict "value" (len (where site.RegularPages "Section" "topics")) "label" "Topics" "text" "From Spring Security and Kafka to gRPC and Istio, each with its own repo." "url" "/topics/")
   (dict "value" (len (where site.RegularPages "Section" "blog")) "label" "Blog posts" "text" "One example at a time, with code you can run and tests that prove it works." "url" "/blog/")
   (dict "value" "100%" "label" "Open source" "text" "Free to read, copy and change, under the MIT license." "url" "https://github.com/code-not-found")
 }}
