@@ -32,6 +32,7 @@ ls content/blog/generated | while read name; do [ -f "assets/img/tutorials/$name
 - **No words.** Text is a `bar()`; a single letter or sign is fine.
 - **Small and calm.** Two to four objects, at least 80 from the edges of the 1200 x 800 canvas. Only a line or object that comes from outside may run off the edge. Let it start 400 outside the canvas, as the image for shared links is wider.
 - **Readable on both backgrounds:** soft violet in light mode, deep violet in dark mode. The background isn't part of the drawing. Watch thin lines in `SOFT` and `PALE`, and shapes in `INK` and `SLAB`.
+- **No smiley faces.** An application is an `app()`: a page with lines of text, as in the videos. Some older images still have a face.
 - **No logos** of products or companies.
 
 ## Steps

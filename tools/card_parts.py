@@ -233,6 +233,32 @@ def triangle(r, color):
     return path(f"M0 {-r} L{r} {r * .8} L{-r} {r * .8} Z", color)
 
 
+def app(w=240, h=200):
+    """An application: a page with lines of text."""
+    x, y = -w / 2, -h / 2
+    return shape(box(x, y, w, h, 20), PAPER) + bar(x + 28, y + 42, w * .42, DEEP, 22) + rows(x + 28, y + 90, [w * .62, w * .74, w * .5], 34)
+
+
+def proxy(w=130, h=200, *inside):
+    """A proxy of Istio, with the dashed outline it has in the videos."""
+    return shape(box(-w / 2, -h / 2, w, h, 20), INK, f'stroke="{PINK}" stroke-width="10" stroke-dasharray="24 14"') + "".join(inside)
+
+
+def pod(w, h, *inside):
+    return shape(box(-w / 2, -h / 2, w, h, 36), SLAB, f'stroke="{SOFT}" stroke-width="8"') + "".join(inside)
+
+
+def hull(w, h, fill=PAPER):
+    """The hull of a boat; its deck is at y=0."""
+    a = w / 2
+    return shape(f"M{-a} 0 H{a} C{a * .94} {h * .62} {a * .78} {h} {a * .62} {h} H{-a * .66} C{-a * .84} {h} {-a * .95} {h * .6} {-a} 0 Z", fill)
+
+
+def sail(w, h, fill=PAPER):
+    """A sail full of wind; its mast is at x=0. A negative w is a sail to the left."""
+    return shape(f"M0 {-h} C{w * .75} {-h * .82} {w * 1.12} {-h * .38} {w} 0 Q{w * .5} {-h * .1} 0 0 Z", fill)
+
+
 def mug():
     """Coffee, for Java."""
     return (line("M110 -50 H150 A50 50 0 0 1 150 70 H110", BRIGHT, 34) + shape("M-130 -110 H130 V90 A50 50 0 0 1 80 140 H-80 A50 50 0 0 1 -130 90 Z")
