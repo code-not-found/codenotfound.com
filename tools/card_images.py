@@ -27,6 +27,8 @@ GEAR = "M" + " L".join(
     f"{600 + radius * cos(angle):.0f} {390 + radius * sin(angle):.0f}" for i in range(10)
     for step, radius in ((-.30, 262), (-.20, 322), (.20, 322), (.30, 262)) for angle in [(i + step) * pi / 5 - pi / 2]) + " Z"
 
+BOTTLE = "M250 190 H760 C850 190 880 300 960 310 H1060 V470 H960 C880 480 850 590 760 590 H250 A110 110 0 0 1 140 480 V300 A110 110 0 0 1 250 190 Z"
+
 # repo: (outline of the symbol, details on top of it, centre and size of the braces)
 REPOS = {
     "spring-security": ("M600 80 L900 180 V310 C900 480 800 600 600 686 C400 600 300 480 300 310 V180 Z",  # a shield
@@ -240,10 +242,11 @@ ARTICLES = {
         + arrow(585, 339, 720, 339, width=22) + at(930, 304, window(360, 250, path(box(-140, -7, 280, 84, 16), PINK), bar(-105, 35, 210, "#fff", 22))),
 
     # Istio: two applications, and the proxies between them
-    "istio-local-setup": shape("M250 190 H760 C850 190 880 300 960 310 H1060 V470 H960 C880 480 850 590 760 590 H250 A110 110 0 0 1 140 480 V300 A110 110 0 0 1 250 190 Z", SLAB, f'stroke="{PALE}" stroke-width="16"')
-        + shape(box(1068, 322, 62, 136, 14), PINK) + path("M150 480 H936 C880 496 845 580 760 580 H250 A100 100 0 0 1 150 480 Z", VIOLET)
+    "istio-local-setup": shape(BOTTLE, SLAB)
+        + path("M140 480 H928 C870 510 837 590 760 590 H250 A110 110 0 0 1 140 480 Z", VIOLET) + line(BOTTLE, PALE)  # the glass goes over the edge of the water
+        + shape(box(1068, 322, 62, 136, 14), PINK)
         + at(470, 400, line("M0 -185 V70", PALE, 14), at(14, 30, sail(165, 190)), at(-14, 30, sail(-100, 140, PALE)), at(10, 48, hull(330, 76, SOFT)))
-        + line("M190 492" + " q50 -26 100 0 q50 26 100 0" * 3 + " q50 -26 100 0", SOFT, 14, 'stroke-linecap="round"') + line("M250 238 H560", "#fff", 14, 'stroke-linecap="round" opacity=".5"'),
+        + line("M190 492" + " q48 -26 96 0 q48 26 96 0" * 3 + " q48 -26 96 0", SOFT, 14, 'stroke-linecap="round"') + line("M250 238 H560", "#fff", 14, 'stroke-linecap="round" opacity=".5"'),
     "istio-sidecar-hello-world": "".join(at(x, 400, pod(470, 330), at(-78 * k, 0, app(230, 220)), at(140 * k, 0, proxy(130, 220, bar(-34, -26, 68, BRIGHT, 26), bar(-34, 26, 68, BRIGHT, 26)))) for x, k in ((275, 1), (925, -1)))
         + arrow(530, 400, 672, 400, width=20),
     "istio-ambient-hello-world": line("M290 380 V560 M910 380 V560", SOFT, 20) + "".join(at(x, 265, pod(330, 300), app(240, 210)) for x in (290, 910))
