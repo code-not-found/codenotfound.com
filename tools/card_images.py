@@ -64,12 +64,10 @@ REPOS = {
         "M600 150 A240 240 0 0 1 600 630 A240 240 0 0 1 600 150 Z M905 95 A85 85 0 0 1 905 265 A85 85 0 0 1 905 95 Z M260 185 A70 70 0 0 1 260 325 A70 70 0 0 1 260 185 Z M890 560 A70 70 0 0 1 890 700 A70 70 0 0 1 890 560 Z"
         " M722 247 L858 157 L888 203 L752 293 Z M273 229 L413 279 L395 331 L255 281 Z M752 510 L892 605 L862 651 L722 556 Z",
         disc(905, 180, 85, PINK), 390, .82),
-    "service-mesh-istio": (  # a mesh: every point is connected; not a sail or a wheel, as those are the logos of Istio and Kubernetes
-        "M600 150 A240 240 0 0 1 600 630 A240 240 0 0 1 600 150 Z"
-        + "".join(f" M{x} {y - 68} A68 68 0 0 1 {x} {y + 68} A68 68 0 0 1 {x} {y - 68} Z" for x in (260, 940) for y in (120, 660))
-        + " M260 98 H940 V142 H260 Z M260 638 H940 V682 H260 Z M238 120 H282 V660 H238 Z M918 120 H962 V660 H918 Z"
-        " M275 105 L455 248 L427 283 L247 140 Z M925 105 L953 140 L773 283 L745 248 Z M275 675 L247 640 L427 497 L455 532 Z M925 675 L745 532 L773 497 L953 640 Z",
-        disc(940, 120, 68, PINK), 390, .82),
+    "service-mesh-istio": (  # a sailboat; its sails are round, as the logo of Istio is a boat with straight ones
+        "M418 130 C768 180 888 400 828 580 Q628 530 418 580 Z",
+        line("M398 60 V610", PALE, 24) + path("M410 44 L520 76 L410 108 Z", PINK)
+        + shape("M376 190 C328 320 268 450 198 560 Q288 540 376 575 Z", SOFT) + at(518, 615, hull(720, 120)), 400, .72),
 }
 
 LOGIN = """<rect x="224" y="134" width="800" height="560" rx="28" fill="#120D24" opacity=".45"/>
@@ -242,12 +240,14 @@ ARTICLES = {
         + arrow(585, 339, 720, 339, width=22) + at(930, 304, window(360, 250, path(box(-140, -7, 280, 84, 16), PINK), bar(-105, 35, 210, "#fff", 22))),
 
     # Istio: two applications, and the proxies between them
-    "istio-local-setup": at(600, 370, shape(box(-370, -270, 740, 500, 34), PAPER), path(box(-335, -235, 670, 430, 14), INK), wire((0, -110), (-190, 90), color=SOFT), wire((0, -110), (190, 90), color=SOFT), wire((-190, 90), (190, 90), color=SOFT),
-        *(at(x, y, shape(box(-95, -65, 190, 130, 20)), bar(-65, -22, 90, "#fff"), bar(-65, 18, 60, SOFT), disc(58, -22, 14, c)) for x, y, c in ((0, -120, PINK), (-190, 95, "#fff"), (190, 95, "#fff")))) + at(600, 640, shape("M-470 -40 H470 L440 20 A30 30 0 0 1 412 36 H-412 A30 30 0 0 1 -440 20 Z", PALE), bar(-90, -28, 180, SOFT, 24)),
-    "istio-sidecar-hello-world": "".join(at(x, 400, shape(box(-230, -200, 460, 400, 40), SLAB), at(-55 * k, 0, window(260, 260, at(0, 36, smile(VIOLET), s=.85))), at(150 * k, 0, shape(box(-45, -130, 90, 260, 20)), disc(0, -14, 22, PINK), path("M-10 -4 H10 L17 48 H-17 Z", PINK))) for x, k in ((270, 1), (930, -1)))
-        + arrow(478, 400, 722, 400, width=22),
-    "istio-ambient-hello-world": at(250, 590, pipe(700)) + "".join(line(f"M{x} 420 V535", SOFT, 40) for x in (250, 950)) + "".join(at(x, 290, window(300, 280, at(0, 36, smile(VIOLET), s=.95))) for x in (250, 950))
-        + at(600, 540, shape("M0 0 C-40 -90 -115 -135 -115 -210 A115 115 0 0 1 115 -210 C115 -135 40 -90 0 0 Z", PAPER), disc(0, -210, 46, PINK)),
+    "istio-local-setup": shape("M250 190 H760 C850 190 880 300 960 310 H1060 V470 H960 C880 480 850 590 760 590 H250 A110 110 0 0 1 140 480 V300 A110 110 0 0 1 250 190 Z", SLAB, f'stroke="{PALE}" stroke-width="16"')
+        + shape(box(1068, 322, 62, 136, 14), PINK) + path("M150 480 H936 C880 496 845 580 760 580 H250 A100 100 0 0 1 150 480 Z", VIOLET)
+        + at(470, 400, line("M0 -185 V70", PALE, 14), at(14, 30, sail(165, 190)), at(-14, 30, sail(-100, 140, PALE)), at(10, 48, hull(330, 76, SOFT)))
+        + line("M190 492" + " q50 -26 100 0 q50 26 100 0" * 3 + " q50 -26 100 0", SOFT, 14, 'stroke-linecap="round"') + line("M250 238 H560", "#fff", 14, 'stroke-linecap="round" opacity=".5"'),
+    "istio-sidecar-hello-world": "".join(at(x, 400, pod(470, 330), at(-78 * k, 0, app(230, 220)), at(140 * k, 0, proxy(130, 220, bar(-34, -26, 68, BRIGHT, 26), bar(-34, 26, 68, BRIGHT, 26)))) for x, k in ((275, 1), (925, -1)))
+        + arrow(530, 400, 672, 400, width=20),
+    "istio-ambient-hello-world": line("M290 380 V560 M910 380 V560", SOFT, 20) + "".join(at(x, 265, pod(330, 300), app(240, 210)) for x in (290, 910))
+        + at(600, 600, proxy(860, 130, bar(-390, 0, 380, BRIGHT, 34), bar(10, 0, 380, BRIGHT, 34))),
 
     # Articles in content/blog/. Guides of one kind share an image: their featureimage names it
     "java-install": at(400, 390, window(540, 480, line("M0 -100 V40", PINK, 44) + path("M0 110 L-82 14 H82 Z", PINK), line("M-150 90 V165 H150 V90", VIOLET, 30))) + at(890, 470, mug(), s=1.15),
@@ -284,8 +284,8 @@ CENTRE = {
     "github-add-remote-git-gui-windows": (28, -11, 1),
     "grpc-java": (0, 10, 1),
     "grpc-java-hello-world": (0, -51, 0.93),
-    "istio-ambient-hello-world": (0, -9, 1),
-    "istio-local-setup": (0, 12, 1),
+    "istio-ambient-hello-world": (0, 10, 1),
+    "istio-local-setup": (-31, 10, 1),
     "istio-sidecar-hello-world": (0, 0, 0.9),
     "java-install": (-40, 30, 1),
     "jaxb": (-10, 10, 1),
@@ -306,7 +306,7 @@ CENTRE = {
     "jsf-primefaces-themes": (0, 31, 1),
     "jsf-primefaces-welcome-page-redirect": (78, 0, 1),
     "jsf-primefaces-wildfly": (0, 10, 1),
-    "service-mesh-istio": (0, 10, 0.9),
+    "service-mesh-istio": (82, 10, 0.88),
     "spring-batch": (-25, -6, 1),
     "spring-batch-capitalize-names": (-12, 0, 1),
     "spring-batch-hello-world": (0, 0, 0.95),
