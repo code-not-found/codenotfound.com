@@ -248,7 +248,7 @@ ARTICLES = {
         + arrow(530, 400, 672, 400, width=20),
     "istio-ambient-hello-world": line("M290 380 V560 M910 380 V560", SOFT, 20) + "".join(at(x, 265, pod(330, 300), app(240, 210)) for x in (290, 910))
         + at(600, 600, proxy(860, 130, bar(-390, 0, 380, BRIGHT, 34), bar(10, 0, 380, BRIGHT, 34))),
-    "istio-sidecar-traffic-interception": at(460, 400, pod(720, 500))  # the call is turned off its own way, into the proxy
+    "istio-sidecar-traffic-flow": at(460, 400, pod(720, 500))  # the call is turned off its own way, into the proxy
         + at(290, 310, app(280, 250)) + at(640, 515, proxy(220, 190, bar(-66, -28, 132, BRIGHT, 30), bar(-66, 28, 132, BRIGHT, 30)))
         + line("M712 285 H1100", SOFT, 14, 'stroke-dasharray="1 34" stroke-linecap="round"')
         + line("M430 285 H570 Q640 285 640 355 V372", "#fff", 20) + arrow(640, 350, 640, 410, width=20) + arrow(755, 515, 1113, 515, width=20),
