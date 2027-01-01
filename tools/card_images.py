@@ -247,6 +247,14 @@ ARTICLES = {
         + shape(box(1068, 322, 62, 136, 14), PINK)
         + at(470, 400, line("M0 -185 V70", PALE, 14), at(14, 30, sail(165, 190)), at(-14, 30, sail(-100, 140, PALE)), at(10, 48, hull(330, 76, SOFT)))
         + line("M190 492" + " q48 -26 96 0 q48 26 96 0" * 3 + " q48 -26 96 0", SOFT, 14, 'stroke-linecap="round"') + line("M250 238 H560", "#fff", 14, 'stroke-linecap="round" opacity=".5"'),
+    "istio-metrics": shape(box(140, 505, 920, 110)) + "".join(at(x, 560, shape(box(-22, -78, 44, 156, 10), SOFT)) for x in (140, 1060)) + "".join(at(x, 560, coin(26)) for x in (235, 345, 855, 965)) + at(600, 560, shape(box(-95, -120, 190, 200, 24), SOFT))  # a meter on a pipe
+        + at(600, 330, coin(235), disc(0, 0, 190, INK), line(" ".join(f"M{150 * cos(a):.0f} {150 * sin(a):.0f} L{176 * cos(a):.0f} {176 * sin(a):.0f}" for a in (pi * (.8 + i * .2) for i in range(8))), SOFT, 14)
+             + line("M0 0 L88 -98", PINK, 24, 'stroke-linecap="round"') + disc(0, 0, 28) + bar(-50, 104, 100, SOFT, 22)),
+    "istio-tracing": line("M160 215 V345 H300 M320 345 V475 H460 M480 475 V605 H620", PINK, 18)  # the spans of one call, tied together by the header
+        + "".join(at(x, y, shape(box(0, -45, w, 90, 22), c), bar(34, 0, k, d, 22)) for x, y, w, c, k, d in (
+            (110, 170, 980, PAPER, 250, DEEP), (270, 310, 800, GRADIENT, 210, "#fff"), (430, 450, 620, GRADIENT, 170, "#fff"), (590, 590, 440, GRADIENT, 130, "#fff"))),
+    "istio-access-logs": at(540, 380, console(800, 560, "".join(disc(-335, -140 + i * 78, 15, PINK if i == 2 else BRIGHT) + bar(-295, -140 + i * 78, a, PINK if i == 2 else SOFT, 24) + bar(-265 + a, -140 + i * 78, b, PINK if i == 2 else DEEP, 24)
+        for i, (a, b) in enumerate(((150, 330), (150, 250), (150, 400), (150, 290), (150, 200)))))) + at(800, 400, glass(), s=1.35),
     "istio-sidecar-hello-world": "".join(at(x, 400, pod(470, 330), at(-78 * k, 0, app(230, 220)), at(140 * k, 0, proxy(130, 220, bar(-34, -26, 68, BRIGHT, 26), bar(-34, 26, 68, BRIGHT, 26)))) for x, k in ((275, 1), (925, -1)))
         + arrow(530, 400, 672, 400, width=20),
     "istio-ambient-hello-world": line("M290 380 V560 M910 380 V560", SOFT, 20) + "".join(at(x, 265, pod(330, 300), app(240, 210)) for x in (290, 910))
@@ -295,10 +303,13 @@ CENTRE = {
     "github-add-remote-git-gui-windows": (28, -11, 1),
     "grpc-java": (0, 10, 1),
     "grpc-java-hello-world": (0, -51, 0.93),
+    "istio-access-logs": (-22, -2, 1),
     "istio-ambient-hello-world": (0, 10, 1),
     "istio-ambient-traffic-flow": (4, 12, 1),
     "istio-local-setup": (-31, 10, 1),
+    "istio-metrics": (0, 32, 1),
     "istio-sidecar-hello-world": (0, 0, 0.9),
+    "istio-tracing": (0, 20, 1),
     "java-install": (-40, 30, 1),
     "jaxb": (-10, 10, 1),
     "jaxb-missing-rootelement": (0, 34, 1),
