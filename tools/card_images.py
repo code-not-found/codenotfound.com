@@ -251,6 +251,14 @@ ARTICLES = {
         + arrow(530, 400, 672, 400, width=20),
     "istio-ambient-hello-world": line("M290 380 V560 M910 380 V560", SOFT, 20) + "".join(at(x, 265, pod(330, 300), app(240, 210)) for x in (290, 910))
         + at(600, 600, proxy(860, 130, bar(-390, 0, 380, BRIGHT, 34), bar(10, 0, 380, BRIGHT, 34))),
+    "istio-sidecar-traffic-flow": at(460, 400, pod(720, 500))  # the call is turned off its own way, into the proxy
+        + at(290, 310, app(280, 250)) + at(640, 515, proxy(220, 190, bar(-66, -28, 132, BRIGHT, 30), bar(-66, 28, 132, BRIGHT, 30)))
+        + line("M712 285 H1100", SOFT, 14, 'stroke-dasharray="1 34" stroke-linecap="round"')
+        + line("M430 285 H570 Q640 285 640 355 V372", "#fff", 20) + arrow(640, 350, 640, 410, width=20) + arrow(755, 515, 1113, 515, width=20),
+    "istio-ambient-traffic-flow": at(365, 270, pod(550, 320))  # the same call, but the proxy is outside the pod
+        + at(245, 270, app(250, 220)) + at(480, 600, proxy(780, 130, bar(-350, 0, 340, BRIGHT, 34), bar(10, 0, 340, BRIGHT, 34)))
+        + line("M660 225 H1100", SOFT, 14, 'stroke-dasharray="1 34" stroke-linecap="round"')
+        + line("M370 225 H460 Q530 225 530 295 V480", "#fff", 20) + arrow(530, 450, 530, 522, width=20) + arrow(875, 600, 1108, 600, width=20),
 
     # Articles in content/blog/. Guides of one kind share an image: their featureimage names it
     "java-install": at(400, 390, window(540, 480, line("M0 -100 V40", PINK, 44) + path("M0 110 L-82 14 H82 Z", PINK), line("M-150 90 V165 H150 V90", VIOLET, 30))) + at(890, 470, mug(), s=1.15),
@@ -288,6 +296,7 @@ CENTRE = {
     "grpc-java": (0, 10, 1),
     "grpc-java-hello-world": (0, -51, 0.93),
     "istio-ambient-hello-world": (0, 10, 1),
+    "istio-ambient-traffic-flow": (4, 12, 1),
     "istio-local-setup": (-31, 10, 1),
     "istio-sidecar-hello-world": (0, 0, 0.9),
     "java-install": (-40, 30, 1),
