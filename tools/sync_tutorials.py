@@ -11,6 +11,7 @@ from pathlib import Path
 from published import PUBLISHED
 
 REPOS = {  # in this order, with these tags; the first is the main tag
+    "service-mesh-istio": ["Istio"],
     "spring-security": ["Spring Security", "Spring", "Java"],
     "spring-kafka": ["Spring Kafka", "Spring", "Java"],
     "spring-ws": ["Spring WS", "Spring", "Java"],
@@ -22,7 +23,6 @@ REPOS = {  # in this order, with these tags; the first is the main tag
     "jaxb": ["JAXB", "Java"],
     "jsf-primefaces": ["PrimeFaces", "Java"],
     "grpc-java": ["gRPC", "Java"],
-    "service-mesh-istio": ["Istio"],
 }
 OWNER = "https://github.com/code-not-found"
 ROOT = Path(__file__).resolve().parent.parent
